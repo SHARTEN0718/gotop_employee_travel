@@ -1,0 +1,2751 @@
+<!doctype html>
+<html lang="zh-Hant">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1280" />
+  <title>GOTOP 2026 台南員工旅遊．府城印象樂活水岸質感慢旅</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600;700;900&family=Noto+Serif+TC:wght@500;700;900&family=Caveat:wght@500;700&family=Shippori+Mincho:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" />
+  <style>
+    :root {
+      --brand: #00A7DB;
+      --brand-deep: #006A8E;
+      --brand-soft: #B8E5F4;
+      --accent: #F4A24C;
+      --accent-deep: #C66A1F;
+      --cream: #FAF6EC;
+      --cream-deep: #F1E9D6;
+      --paper: #FFFDF8;
+      --ink: #11243A;
+      --ink-soft: #4B6173;
+      --tape: #FFE89A;
+      --pink: #FF8FAB;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: "Noto Sans TC", "Inter", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .serif {
+      font-family: "Noto Serif TC", "Shippori Mincho", serif;
+    }
+
+    .hand {
+      font-family: "Caveat", "Noto Serif TC", cursive;
+    }
+
+    /* paper-grain background subtle */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      background-image: radial-gradient(rgba(17, 36, 58, .025) 1px, transparent 1px);
+      background-size: 3px 3px;
+      mix-blend-mode: multiply;
+      opacity: .5;
+    }
+
+    #root {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ─── Interactive animations ─── */
+    @keyframes float-soft {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    @keyframes fade-up {
+      from {
+        opacity: 0;
+        transform: translateY(28px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes wiggle {
+
+      0%,
+      100% {
+        transform: rotate(var(--rot, 0deg));
+      }
+
+      25% {
+        transform: rotate(calc(var(--rot, 0deg) + 3deg)) scale(1.05);
+      }
+
+      75% {
+        transform: rotate(calc(var(--rot, 0deg) - 3deg)) scale(1.05);
+      }
+    }
+
+    @keyframes pop-in {
+      0% {
+        opacity: 0;
+        transform: scale(.6) rotate(var(--rot, 0deg));
+      }
+
+      70% {
+        opacity: 1;
+        transform: scale(1.08) rotate(var(--rot, 0deg));
+      }
+
+      100% {
+        opacity: 1;
+        transform: scale(1) rotate(var(--rot, 0deg));
+      }
+    }
+
+    @keyframes draw-underline {
+      from {
+        stroke-dashoffset: 400;
+      }
+
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    /* Reveal-on-scroll wrapper */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .9s ease, transform .9s cubic-bezier(.16, 1, .3, 1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-d1 {
+      transition-delay: .08s;
+    }
+
+    .reveal-d2 {
+      transition-delay: .16s;
+    }
+
+    .reveal-d3 {
+      transition-delay: .24s;
+    }
+
+    /* Polaroid: lift on hover, gently float at rest */
+    .polaroid {
+      transform: rotate(var(--rot, 0deg));
+      transition: transform .35s cubic-bezier(.34, 1.56, .64, 1), box-shadow .3s ease;
+      cursor: pointer;
+    }
+
+    .polaroid:hover {
+      transform: rotate(var(--rot, 0deg)) scale(1.06) translateY(-8px);
+      z-index: 100 !important;
+      box-shadow: 0 20px 40px rgba(17, 36, 58, .22), 0 4px 12px rgba(17, 36, 58, .12) !important;
+    }
+
+    .polaroid-float {
+      animation: float-soft 6s ease-in-out infinite;
+    }
+
+    .polaroid-float-2 {
+      animation: float-soft 7.5s ease-in-out -2s infinite;
+    }
+
+    .polaroid-float-3 {
+      animation: float-soft 8.5s ease-in-out -4s infinite;
+    }
+
+    /* Sticker: pop on hover */
+    .sticker {
+      display: inline-block;
+      transform: rotate(var(--rot, 0deg));
+      transition: transform .25s cubic-bezier(.34, 1.56, .64, 1);
+      cursor: default;
+    }
+
+    .sticker:hover {
+      animation: wiggle .5s ease-in-out;
+    }
+
+    /* Tag pop */
+    .tag {
+      display: inline-block;
+      transition: transform .2s ease;
+    }
+
+    .tag:hover {
+      transform: translateY(-2px) scale(1.04);
+    }
+
+    /* Underline marker on the hero headline */
+    .underline-marker {
+      stroke-dasharray: 400;
+      stroke-dashoffset: 400;
+    }
+
+    .reveal.is-visible .underline-marker {
+      animation: draw-underline 1.2s .5s cubic-bezier(.65, 0, .35, 1) forwards;
+    }
+
+    /* Day badge pulse on reveal */
+    .day-badge {
+      transition: transform .3s ease;
+    }
+
+    .reveal.is-visible .day-badge {
+      animation: pop-in .7s cubic-bezier(.34, 1.56, .64, 1);
+    }
+
+    .day-badge:hover {
+      transform: rotate(var(--rot, -3deg)) scale(1.08);
+    }
+
+    /* FAQ row hover */
+    .faq-row {
+      transition: background-color .2s ease;
+    }
+
+    .faq-row:hover {
+      background-color: rgba(0, 167, 219, .04);
+    }
+
+    /* Hero headline lines: staggered entry */
+    .hero-line {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(40px) translateX(-12px);
+      filter: blur(10px);
+      transition:
+        opacity .9s cubic-bezier(.16, 1, .3, 1),
+        transform 1s cubic-bezier(.16, 1, .3, 1),
+        filter .9s ease;
+    }
+
+    .reveal.is-visible .hero-line {
+      opacity: 1;
+      transform: translateY(0) translateX(0);
+      filter: blur(0);
+    }
+
+    .reveal.is-visible .hero-line-1 {
+      transition-delay: .15s;
+    }
+
+    .reveal.is-visible .hero-line-2 {
+      transition-delay: .38s;
+    }
+
+    .reveal.is-visible .hero-line-3 {
+      transition-delay: .62s;
+    }
+
+    /* gentle per-character lift on hover */
+    .hero-line .ch {
+      display: inline-block;
+      transition: transform .35s cubic-bezier(.34, 1.56, .64, 1), color .35s ease;
+    }
+
+    .hero-line:hover .ch {
+      transform: translateY(-6px);
+    }
+
+    .hero-line .ch:nth-child(2) {
+      transition-delay: .04s;
+    }
+
+    .hero-line .ch:nth-child(3) {
+      transition-delay: .08s;
+    }
+
+    .hero-line .ch:nth-child(4) {
+      transition-delay: .12s;
+    }
+
+    .hero-line .ch:nth-child(5) {
+      transition-delay: .16s;
+    }
+
+    .hero-line .ch:nth-child(6) {
+      transition-delay: .20s;
+    }
+
+    /* the "印象" highlight gets a soft pulse after reveal */
+    @keyframes ink-glow {
+
+      0%,
+      100% {
+        text-shadow: 0 0 0 rgba(0, 167, 219, 0);
+      }
+
+      50% {
+        text-shadow: 0 6px 24px rgba(0, 167, 219, .35);
+      }
+    }
+
+    .reveal.is-visible .hero-accent {
+      animation: ink-glow 2.4s ease-in-out .9s 1;
+    }
+
+    /* Hotel CTA hover */
+    .hotel-cta:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 16px 32px rgba(0, 167, 219, .5) !important;
+      background: var(--brand-deep) !important;
+    }
+
+    /* Section kicker line draw */
+    .kicker-line {
+      display: inline-block;
+      width: 30px;
+      height: 1px;
+      background: var(--brand);
+      transform-origin: left;
+      transform: scaleX(0);
+      transition: transform .6s ease .3s;
+    }
+
+    .reveal.is-visible .kicker-line {
+      transform: scaleX(1);
+    }
+
+    .kicker-line-right {
+      transform-origin: right;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="root"></div>
+
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js"
+    integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L"
+    crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js"
+    integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm"
+    crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js"
+    integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y"
+    crossorigin="anonymous"></script>
+
+  <script>
+// 2026 台南員工旅遊行程資料
+// Coordinates are stylised positions on our SVG map (x: 0–1000, y: 0–800)
+// to give a clean Tainan layout rather than literal GPS.
+
+window.TRIP_INFO = {
+  company: "GOTOP 碁峯資訊股份有限公司",
+  title: "府城印象．樂活水岸．質感慢旅",
+  subtitle: "2026 GOTOP 員工旅遊 ── 台南三日",
+  // 出發日期：2026 / 07 / 10 (Fri) ~ 07 / 12 (Sun)
+  startDate: "2026-07-10",
+  endDate:   "2026-07-12",
+  agency: "春風旅行社",
+  agencyAddr: "台北市民權東路二段 46 號 11 樓之 4",
+  agencyTel: "(02) 2525-3366",
+  meetingPoints: [
+    { time: "07:00", place: "GOTOP 總公司樓下", note: "麥當勞活力早餐" },
+    { time: "08:30", place: "台中高鐵站 7 號出口", note: "中部同仁集合" },
+    { time: "10:00", place: "嘉義高鐵站 2 號出口", note: "嘉南同仁集合" },
+  ],
+};
+
+window.WEATHER = [
+  { day: "7/10 Fri",  icon: "sun",        hi: 33, lo: 27, label: "晴間多雲", pop: 20 },
+  { day: "7/11 Sat",  icon: "cloud-sun",  hi: 32, lo: 27, label: "多雲時晴", pop: 30 },
+  { day: "7/12 Sun",  icon: "shower",     hi: 31, lo: 26, label: "午後雷陣雨", pop: 70 },
+];
+
+window.PACKING = [
+  { cat: "必備", items: ["身分證 / 健保卡", "個人藥品", "充電器・行動電源", "雨具（小折傘）"] },
+  { cat: "酒店", items: ["泳衣（無邊際泳池）", "防曬乳", "拖鞋（飯店有但自備更舒服）"] },
+  { cat: "穿搭", items: ["輕便好走的鞋", "防曬帽", "薄外套（早晚溫差）"] },
+  { cat: "小物", items: ["相機 / 手機", "口罩數個", "環保袋裝戰利品"] },
+];
+
+window.FAQ = [
+  {
+    q: "車上有 Wi-Fi 嗎？",
+    a: "全程遊覽車提供免費 Wi-Fi，請各自連線；訊號於山區可能不穩，敬請見諒。",
+  },
+  {
+    q: "葷素食可以怎麼選？",
+    a: "報名表勾選素食後，所有用餐點均會替您安排素食。提醒：所有合作餐廳均備有素食。",
+  },
+  {
+    q: "D2 / D3 二擇一行程怎麼分組？",
+    a: "出發前一週於報名系統登記預選，當天領隊會在遊覽車上再做最終確認與分組。",
+  },
+  {
+    q: "可以攜帶家屬同行嗎？",
+    a: "可以！眷屬報名需自付部分費用，請於報名表勾選人數，HR 會另行通知差額。",
+  },
+  {
+    q: "回程高鐵幾點？",
+    a: "D3 預計搭乘 17:28 自台南站發車的 1246 次列車，預計 18:54 抵達台北。實際以訂位為主。",
+  },
+];
+
+window.HOTEL = {
+  name: "安平福爾摩沙遊艇酒店",
+  tagline: "全台唯一遊艇碼頭酒店",
+  bullets: [
+    "無邊際游泳池",
+    "SPA 水療池・三溫暖",
+    "活力健身房",
+    "兒童遊戲區",
+    "威尼斯百匯自助餐",
+  ],
+};
+
+// 行程資料 -- 每個 stop 都有時間、地點、描述、地圖座標（自製 0–1000 座標系）
+window.ITINERARY = [
+  {
+    day: 1,
+    date: "7/10 Fri",
+    title: "海線初登場",
+    subtitle: "將軍豐海鮮 ・ 青鯤鯓喊魚 ・ 亞馬遜漂流 ・ 入住遊艇酒店",
+    color: "ocean",
+    stops: [
+      {
+        time: "07:00–07:30",
+        place: "集合・出發",
+        desc: "GOTOP 總公司樓下集合，麥當勞活力早餐外帶。中南部同仁於台中、嘉義高鐵站會合。",
+        tag: "集合",
+        coord: null,
+      },
+      {
+        time: "07:30–11:30",
+        place: "歡樂巴士",
+        desc: "領隊行程解說、車上趣味活動、影片欣賞。",
+        tag: "車程",
+        coord: null,
+      },
+      {
+        time: "12:00–13:30",
+        place: "將軍豐海鮮漁府",
+        desc: "招牌螃蟹粥、無敵花枝丸、三杯魚頭。本餐廳備有素食。",
+        tag: "午餐",
+        coord: { x: 250, y: 240 },
+        unsplash: "tainan-seafood",
+      },
+      {
+        time: "13:45–14:30",
+        place: "青鯤鯓喊魚體驗",
+        desc: "扇形鹽田、漁村日常。青山漁港體驗魚貨拍賣的樂趣，叫賣節奏與漁港氣味，融合成充滿生命力的感官體驗。春風招待『謙備伯紅茶冰淇淋』，並提供每車 1,000 元喊魚基金。",
+        tag: "體驗",
+        coord: { x: 220, y: 320 },
+        unsplash: "fish-market",
+        sticker: "🐟 喊魚基金 NT$1,000",
+      },
+      {
+        time: "15:15–16:00",
+        place: "綠色隧道．亞馬遜漂流",
+        desc: "乘坐膠筏悠遊古運河，穿梭迷你亞馬遜叢林，近距離觀察紅樹林生態，漂流在綠意環繞的三維空間。",
+        tag: "體驗",
+        coord: { x: 330, y: 440 },
+        unsplash: "mangrove",
+      },
+      {
+        time: "16:30–17:00",
+        place: "安平福爾摩沙遊艇酒店．Check-in",
+        desc: "全台唯一遊艇碼頭酒店。無邊際游泳池、SPA 水療池、三溫暖、按摩池。",
+        tag: "入住",
+        coord: { x: 420, y: 540 },
+        unsplash: "yacht-hotel",
+        highlight: true,
+      },
+      {
+        time: "17:30–19:30",
+        place: "威尼斯百匯自助餐",
+        desc: "福爾摩沙遊艇酒店．飯店內用。",
+        tag: "晚餐",
+        coord: null,
+      },
+      {
+        time: "19:30–22:00",
+        place: "享用飯店設施",
+        desc: "無邊際泳池、舒活 SPA、三溫暖、活力健身房、兒童遊戲區。",
+        tag: "自由",
+        coord: null,
+      },
+    ],
+  },
+  {
+    day: 2,
+    date: "7/11 Sat",
+    title: "古蹟與文青對話",
+    subtitle: "億載金城 or 水上高腳屋 ・ 安平樹屋 ・ 林百貨．藍晒圖",
+    color: "sand",
+    stops: [
+      {
+        time: "08:00–09:30",
+        place: "晨曦・自助式早餐",
+        desc: "於酒店內享用豐盛自助式早餐。",
+        tag: "早餐",
+        coord: null,
+      },
+      {
+        time: "10:00–12:00",
+        place: "二擇一．古蹟 or 水岸建築",
+        desc: "AB 二擇一選項詳見並陳卡片。",
+        tag: "二擇一",
+        choices: [
+          {
+            label: "A",
+            title: "億載金城",
+            sub: "傳說中的二鯤鯓砲台",
+            desc: "台灣第一座現代化西式砲台，由法國工程師設計。紅磚稜堡式結構、護城河極深，沈葆楨題字「億載金城、萬流砥柱」。園內巨木林蔭、懷思古幽情。",
+            unsplash: "fortress",
+            coord: { x: 470, y: 520 },
+          },
+          {
+            label: "B",
+            title: "台江水上高腳屋",
+            sub: "與環境融合的建築美學",
+            desc: "為保留原有地貌的設計概念，整個建築量體置於魚塭之上。樹叢斷續、蘆草擺蕩、水鳥成群棲息，宛如「煙波之上，水草之間」般靜謐輕盈的建築群落。",
+            unsplash: "stilt-house",
+            coord: { x: 360, y: 480 },
+          },
+        ],
+      },
+      {
+        time: "12:15–13:30",
+        place: "府城食府",
+        desc: "正宗台南小吃饗宴。本餐廳備有素食。",
+        tag: "午餐",
+        coord: { x: 550, y: 560 },
+        unsplash: "tainan-food",
+      },
+      {
+        time: "13:30–14:30",
+        place: "安平樹屋",
+        desc: "從荒煙漫草中誕生。斑駁的磚砌老牆、牆上盤根錯節的樹根、穿越茂密枝葉的驕陽，彷彿在進行時空深沉的對話。藉由高低起伏木棧道引領您上下穿梭在樹冠的世界中，體會自然與建築和諧共生。",
+        tag: "景點",
+        coord: { x: 480, y: 560 },
+        unsplash: "tree-house",
+        highlight: true,
+      },
+      {
+        time: "15:00–16:30",
+        place: "文青小旅行．林百貨 ＋ 藍晒圖",
+        desc: "以斑駁老牆作藍色畫布，素白線條勾勒出記憶的輪廓。昏黃的燈光打亮旅人們的夜色，散步在街景藝術、風格小店之間，讓城市成為展現生活美學的街道美術館。",
+        tag: "文青",
+        coord: { x: 600, y: 560 },
+        unsplash: "blueprint",
+      },
+      {
+        time: "17:30–19:00",
+        place: "東香台菜海味料理",
+        desc: "台南私房總舖師。本餐廳備有素食。",
+        tag: "晚餐",
+        coord: { x: 620, y: 600 },
+        unsplash: "taiwanese-cuisine",
+      },
+      {
+        time: "19:00–22:00",
+        place: "續住．飯店設施自由運用",
+        desc: "回到福爾摩沙遊艇酒店續住。",
+        tag: "自由",
+        coord: null,
+      },
+    ],
+  },
+  {
+    day: 3,
+    date: "7/12 Sun",
+    title: "美學壓軸．返程",
+    subtitle: "時空貓道 or 飯店時光 ・ 奇美博物館 ・ 高鐵返北",
+    color: "warm",
+    stops: [
+      {
+        time: "08:00–12:00",
+        place: "晨光・自助式早餐",
+        desc: "12:00 整裝出發，下方為二擇一選項。",
+        tag: "早餐",
+        coord: null,
+      },
+      {
+        time: "09:30–11:30",
+        place: "二擇一．放鬆 or 探索",
+        desc: "AB 二擇一選項詳見並陳卡片。",
+        tag: "二擇一",
+        choices: [
+          {
+            label: "A",
+            title: "享用飯店設施",
+            sub: "把酒店的每個角落用好用滿",
+            desc: "無邊際泳池、舒活 SPA、三溫暖、健身房、兒童遊戲區。最後一個早上，悠閒地把假期延長到最後一刻。",
+            unsplash: "hotel-pool",
+            coord: { x: 420, y: 540 },
+          },
+          {
+            label: "B",
+            title: "時空貓道",
+            sub: "建築美學中的司法小旅行",
+            desc: "日治時期歐式建築，由 8 根大圓柱、馬薩式屋頂、牛眼窗、華麗藻井構成。預約限定的「時空貓道」帶您親臨木造五角形桁架屋頂結構。可穿上法袍與警察制服 cosplay、拘留所初體驗、顛倒天塔、嫌犯身高背板擺拍 ── 不怕你不玩、怕你玩不完。",
+            unsplash: "court-building",
+            coord: { x: 580, y: 580 },
+          },
+        ],
+      },
+      {
+        time: "12:00–13:15",
+        place: "竹香園甕缸雞・安平店",
+        desc: "招牌甕缸雞。本餐廳備有素食。",
+        tag: "午餐",
+        coord: { x: 470, y: 580 },
+        unsplash: "roast-chicken",
+      },
+      {
+        time: "14:00–16:15",
+        place: "典藏奇美．玩美世紀",
+        desc: "走過奧林帕司眾神之橋，恢宏大氣的白矗立眼前，蘊藏著來自歐美的稀世珍品，建構出西洋藝術的脈絡。「聽得懂的音樂，看得懂的畫」── 無國界的美學殿堂。陳列：西洋藝術、文物、兵器、樂器、自然史、蠟像館。",
+        tag: "博物館",
+        coord: { x: 740, y: 660 },
+        unsplash: "chimei-museum",
+        highlight: true,
+      },
+      {
+        time: "16:15–16:45",
+        place: "前往台南高鐵站",
+        desc: "整裝集合，準備返北。",
+        tag: "車程",
+        coord: { x: 820, y: 700 },
+      },
+      {
+        time: "17:28–18:54",
+        place: "搭乘高鐵 1246 次",
+        desc: "台南 17:28 → 台北 18:54。高鐵車上享用美味便當。實際以訂位班次為主。",
+        tag: "賦歸",
+        coord: null,
+      },
+    ],
+  },
+];
+
+// Unsplash 圖片資源池（手選關鍵字，皆為免費商用授權）
+window.IMAGES = {
+  hero:             "https://images.unsplash.com/photo-1565967511849-76a60a516170?auto=format&fit=crop&w=2000&q=80",
+  heroAlt:          "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=2000&q=80",
+  yacht:            "https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=1400&q=80",
+  pool:             "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1400&q=80",
+
+  "tainan-seafood": "https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1000&q=80",
+  "fish-market":    "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=1000&q=80",
+  "mangrove":       "https://images.unsplash.com/photo-1426604966848-d7adac402bff?auto=format&fit=crop&w=1000&q=80",
+  "yacht-hotel":    "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1000&q=80",
+  "fortress":       "https://images.unsplash.com/photo-1599930113854-d6d7fd521f10?auto=format&fit=crop&w=1000&q=80",
+  "stilt-house":    "https://images.unsplash.com/photo-1505228395891-9a51e7e86bf6?auto=format&fit=crop&w=1000&q=80",
+  "tainan-food":    "https://images.unsplash.com/photo-1606491956689-2ea866880c84?auto=format&fit=crop&w=1000&q=80",
+  "tree-house":     "https://images.unsplash.com/photo-1473773508845-188df298d2d1?auto=format&fit=crop&w=1000&q=80",
+  "blueprint":      "https://images.unsplash.com/photo-1502082553048-f009c37129b9?auto=format&fit=crop&w=1000&q=80",
+  "taiwanese-cuisine": "https://images.unsplash.com/photo-1567337710282-00832b415979?auto=format&fit=crop&w=1000&q=80",
+  "hotel-pool":     "https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=1000&q=80",
+  "court-building": "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1000&q=80",
+  "roast-chicken":  "https://images.unsplash.com/photo-1598103442097-8b74394b95c6?auto=format&fit=crop&w=1000&q=80",
+  "chimei-museum":  "https://images.unsplash.com/photo-1554907984-15263bfd63bd?auto=format&fit=crop&w=1400&q=80",
+};
+
+</script>
+  <script type="text/babel">
+
+// tweaks-panel.jsx
+// Reusable Tweaks shell + form-control helpers.
+//
+// Owns the host protocol (listens for __activate_edit_mode / __deactivate_edit_mode,
+// posts __edit_mode_available / __edit_mode_set_keys / __edit_mode_dismissed) so
+// individual prototypes don't re-roll it. Ships a consistent set of controls so you
+// don't hand-draw <input type="range">, segmented radios, steppers, etc.
+//
+// Usage (in an HTML file that loads React + Babel):
+//
+//   const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+//     "primaryColor": "#D97757",
+//     "palette": ["#D97757", "#29261b", "#f6f4ef"],
+//     "fontSize": 16,
+//     "density": "regular",
+//     "dark": false
+//   }/*EDITMODE-END*/;
+//
+//   function App() {
+//     const [t, setTweak] = useTweaks(TWEAK_DEFAULTS);
+//     return (
+//       <div style={{ fontSize: t.fontSize, color: t.primaryColor }}>
+//         Hello
+//         <TweaksPanel>
+//           <TweakSection label="Typography" />
+//           <TweakSlider label="Font size" value={t.fontSize} min={10} max={32} unit="px"
+//                        onChange={(v) => setTweak('fontSize', v)} />
+//           <TweakRadio  label="Density" value={t.density}
+//                        options={['compact', 'regular', 'comfy']}
+//                        onChange={(v) => setTweak('density', v)} />
+//           <TweakSection label="Theme" />
+//           <TweakColor  label="Primary" value={t.primaryColor}
+//                        options={['#D97757', '#2A6FDB', '#1F8A5B', '#7A5AE0']}
+//                        onChange={(v) => setTweak('primaryColor', v)} />
+//           <TweakColor  label="Palette" value={t.palette}
+//                        options={[['#D97757', '#29261b', '#f6f4ef'],
+//                                  ['#475569', '#0f172a', '#f1f5f9']]}
+//                        onChange={(v) => setTweak('palette', v)} />
+//           <TweakToggle label="Dark mode" value={t.dark}
+//                        onChange={(v) => setTweak('dark', v)} />
+//         </TweaksPanel>
+//       </div>
+//     );
+//   }
+//
+// ─────────────────────────────────────────────────────────────────────────────
+
+const __TWEAKS_STYLE = `
+  .twk-panel{position:fixed;right:16px;bottom:16px;z-index:2147483646;width:280px;
+    max-height:calc(100vh - 32px);display:flex;flex-direction:column;
+    transform:scale(var(--dc-inv-zoom,1));transform-origin:bottom right;
+    background:rgba(250,249,247,.78);color:#29261b;
+    -webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);
+    border:.5px solid rgba(255,255,255,.6);border-radius:14px;
+    box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 12px 40px rgba(0,0,0,.18);
+    font:11.5px/1.4 ui-sans-serif,system-ui,-apple-system,sans-serif;overflow:hidden}
+  .twk-hd{display:flex;align-items:center;justify-content:space-between;
+    padding:10px 8px 10px 14px;cursor:move;user-select:none}
+  .twk-hd b{font-size:12px;font-weight:600;letter-spacing:.01em}
+  .twk-x{appearance:none;border:0;background:transparent;color:rgba(41,38,27,.55);
+    width:22px;height:22px;border-radius:6px;cursor:default;font-size:13px;line-height:1}
+  .twk-x:hover{background:rgba(0,0,0,.06);color:#29261b}
+  .twk-body{padding:2px 14px 14px;display:flex;flex-direction:column;gap:10px;
+    overflow-y:auto;overflow-x:hidden;min-height:0;
+    scrollbar-width:thin;scrollbar-color:rgba(0,0,0,.15) transparent}
+  .twk-body::-webkit-scrollbar{width:8px}
+  .twk-body::-webkit-scrollbar-track{background:transparent;margin:2px}
+  .twk-body::-webkit-scrollbar-thumb{background:rgba(0,0,0,.15);border-radius:4px;
+    border:2px solid transparent;background-clip:content-box}
+  .twk-body::-webkit-scrollbar-thumb:hover{background:rgba(0,0,0,.25);
+    border:2px solid transparent;background-clip:content-box}
+  .twk-row{display:flex;flex-direction:column;gap:5px}
+  .twk-row-h{flex-direction:row;align-items:center;justify-content:space-between;gap:10px}
+  .twk-lbl{display:flex;justify-content:space-between;align-items:baseline;
+    color:rgba(41,38,27,.72)}
+  .twk-lbl>span:first-child{font-weight:500}
+  .twk-val{color:rgba(41,38,27,.5);font-variant-numeric:tabular-nums}
+
+  .twk-sect{font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+    color:rgba(41,38,27,.45);padding:10px 0 0}
+  .twk-sect:first-child{padding-top:0}
+
+  .twk-field{appearance:none;box-sizing:border-box;width:100%;min-width:0;height:26px;padding:0 8px;
+    border:.5px solid rgba(0,0,0,.1);border-radius:7px;
+    background:rgba(255,255,255,.6);color:inherit;font:inherit;outline:none}
+  .twk-field:focus{border-color:rgba(0,0,0,.25);background:rgba(255,255,255,.85)}
+  select.twk-field{padding-right:22px;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'><path fill='rgba(0,0,0,.5)' d='M0 0h10L5 6z'/></svg>");
+    background-repeat:no-repeat;background-position:right 8px center}
+
+  .twk-slider{appearance:none;-webkit-appearance:none;width:100%;height:4px;margin:6px 0;
+    border-radius:999px;background:rgba(0,0,0,.12);outline:none}
+  .twk-slider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;
+    width:14px;height:14px;border-radius:50%;background:#fff;
+    border:.5px solid rgba(0,0,0,.12);box-shadow:0 1px 3px rgba(0,0,0,.2);cursor:default}
+  .twk-slider::-moz-range-thumb{width:14px;height:14px;border-radius:50%;
+    background:#fff;border:.5px solid rgba(0,0,0,.12);box-shadow:0 1px 3px rgba(0,0,0,.2);cursor:default}
+
+  .twk-seg{position:relative;display:flex;padding:2px;border-radius:8px;
+    background:rgba(0,0,0,.06);user-select:none}
+  .twk-seg-thumb{position:absolute;top:2px;bottom:2px;border-radius:6px;
+    background:rgba(255,255,255,.9);box-shadow:0 1px 2px rgba(0,0,0,.12);
+    transition:left .15s cubic-bezier(.3,.7,.4,1),width .15s}
+  .twk-seg.dragging .twk-seg-thumb{transition:none}
+  .twk-seg button{appearance:none;position:relative;z-index:1;flex:1;border:0;
+    background:transparent;color:inherit;font:inherit;font-weight:500;min-height:22px;
+    border-radius:6px;cursor:default;padding:4px 6px;line-height:1.2;
+    overflow-wrap:anywhere}
+
+  .twk-toggle{position:relative;width:32px;height:18px;border:0;border-radius:999px;
+    background:rgba(0,0,0,.15);transition:background .15s;cursor:default;padding:0}
+  .twk-toggle[data-on="1"]{background:#34c759}
+  .twk-toggle i{position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;
+    background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .15s}
+  .twk-toggle[data-on="1"] i{transform:translateX(14px)}
+
+  .twk-num{display:flex;align-items:center;box-sizing:border-box;min-width:0;height:26px;padding:0 0 0 8px;
+    border:.5px solid rgba(0,0,0,.1);border-radius:7px;background:rgba(255,255,255,.6)}
+  .twk-num-lbl{font-weight:500;color:rgba(41,38,27,.6);cursor:ew-resize;
+    user-select:none;padding-right:8px}
+  .twk-num input{flex:1;min-width:0;height:100%;border:0;background:transparent;
+    font:inherit;font-variant-numeric:tabular-nums;text-align:right;padding:0 8px 0 0;
+    outline:none;color:inherit;-moz-appearance:textfield}
+  .twk-num input::-webkit-inner-spin-button,.twk-num input::-webkit-outer-spin-button{
+    -webkit-appearance:none;margin:0}
+  .twk-num-unit{padding-right:8px;color:rgba(41,38,27,.45)}
+
+  .twk-btn{appearance:none;height:26px;padding:0 12px;border:0;border-radius:7px;
+    background:rgba(0,0,0,.78);color:#fff;font:inherit;font-weight:500;cursor:default}
+  .twk-btn:hover{background:rgba(0,0,0,.88)}
+  .twk-btn.secondary{background:rgba(0,0,0,.06);color:inherit}
+  .twk-btn.secondary:hover{background:rgba(0,0,0,.1)}
+
+  .twk-swatch{appearance:none;-webkit-appearance:none;width:56px;height:22px;
+    border:.5px solid rgba(0,0,0,.1);border-radius:6px;padding:0;cursor:default;
+    background:transparent;flex-shrink:0}
+  .twk-swatch::-webkit-color-swatch-wrapper{padding:0}
+  .twk-swatch::-webkit-color-swatch{border:0;border-radius:5.5px}
+  .twk-swatch::-moz-color-swatch{border:0;border-radius:5.5px}
+
+  .twk-chips{display:flex;gap:6px}
+  .twk-chip{position:relative;appearance:none;flex:1;min-width:0;height:46px;
+    padding:0;border:0;border-radius:6px;overflow:hidden;cursor:default;
+    box-shadow:0 0 0 .5px rgba(0,0,0,.12),0 1px 2px rgba(0,0,0,.06);
+    transition:transform .12s cubic-bezier(.3,.7,.4,1),box-shadow .12s}
+  .twk-chip:hover{transform:translateY(-1px);
+    box-shadow:0 0 0 .5px rgba(0,0,0,.18),0 4px 10px rgba(0,0,0,.12)}
+  .twk-chip[data-on="1"]{box-shadow:0 0 0 1.5px rgba(0,0,0,.85),
+    0 2px 6px rgba(0,0,0,.15)}
+  .twk-chip>span{position:absolute;top:0;bottom:0;right:0;width:34%;
+    display:flex;flex-direction:column;box-shadow:-1px 0 0 rgba(0,0,0,.1)}
+  .twk-chip>span>i{flex:1;box-shadow:0 -1px 0 rgba(0,0,0,.1)}
+  .twk-chip>span>i:first-child{box-shadow:none}
+  .twk-chip svg{position:absolute;top:6px;left:6px;width:13px;height:13px;
+    filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))}
+`;
+
+// ── useTweaks ───────────────────────────────────────────────────────────────
+// Single source of truth for tweak values. setTweak persists via the host
+// (__edit_mode_set_keys → host rewrites the EDITMODE block on disk).
+function useTweaks(defaults) {
+  const [values, setValues] = React.useState(defaults);
+  // Accepts either setTweak('key', value) or setTweak({ key: value, ... }) so a
+  // useState-style call doesn't write a "[object Object]" key into the persisted
+  // JSON block.
+  const setTweak = React.useCallback((keyOrEdits, val) => {
+    const edits = typeof keyOrEdits === 'object' && keyOrEdits !== null
+      ? keyOrEdits : { [keyOrEdits]: val };
+    setValues((prev) => ({ ...prev, ...edits }));
+    window.parent.postMessage({ type: '__edit_mode_set_keys', edits }, '*');
+    // Same-window signal so in-page listeners (deck-stage rail thumbnails)
+    // can react — the parent message only reaches the host, not peers.
+    window.dispatchEvent(new CustomEvent('tweakchange', { detail: edits }));
+  }, []);
+  return [values, setTweak];
+}
+
+// ── TweaksPanel ─────────────────────────────────────────────────────────────
+// Floating shell. Registers the protocol listener BEFORE announcing
+// availability — if the announce ran first, the host's activate could land
+// before our handler exists and the toolbar toggle would silently no-op.
+// The close button posts __edit_mode_dismissed so the host's toolbar toggle
+// flips off in lockstep; the host echoes __deactivate_edit_mode back which
+// is what actually hides the panel.
+function TweaksPanel({ title = 'Tweaks', noDeckControls = false, children }) {
+  const [open, setOpen] = React.useState(false);
+  const dragRef = React.useRef(null);
+  // Auto-inject a rail toggle when a <deck-stage> is on the page. The
+  // toggle drives the deck's per-viewer _railVisible via window message;
+  // state is mirrored from the same localStorage key the deck reads so
+  // the control reflects reality across reloads. The mechanism is the
+  // message — authors who want custom placement can post it directly
+  // and pass noDeckControls to suppress this one.
+  const hasDeckStage = React.useMemo(
+    () => typeof document !== 'undefined' && !!document.querySelector('deck-stage'),
+    [],
+  );
+  // deck-stage enables its rail in connectedCallback, but this panel can
+  // mount before that element has upgraded. The initial read catches the
+  // common case; the listener covers mounting first. (Older deck-stage.js
+  // copies still wait for the host's __omelette_rail_enabled postMessage —
+  // same listener handles those.)
+  const [railEnabled, setRailEnabled] = React.useState(
+    () => hasDeckStage && !!document.querySelector('deck-stage')?._railEnabled,
+  );
+  React.useEffect(() => {
+    if (!hasDeckStage || railEnabled) return undefined;
+    const onMsg = (e) => {
+      if (e.data && e.data.type === '__omelette_rail_enabled') setRailEnabled(true);
+    };
+    window.addEventListener('message', onMsg);
+    return () => window.removeEventListener('message', onMsg);
+  }, [hasDeckStage, railEnabled]);
+  const [railVisible, setRailVisible] = React.useState(() => {
+    try { return localStorage.getItem('deck-stage.railVisible') !== '0'; } catch (e) { return true; }
+  });
+  const toggleRail = (on) => {
+    setRailVisible(on);
+    window.postMessage({ type: '__deck_rail_visible', on }, '*');
+  };
+  const offsetRef = React.useRef({ x: 16, y: 16 });
+  const PAD = 16;
+
+  const clampToViewport = React.useCallback(() => {
+    const panel = dragRef.current;
+    if (!panel) return;
+    const w = panel.offsetWidth, h = panel.offsetHeight;
+    const maxRight = Math.max(PAD, window.innerWidth - w - PAD);
+    const maxBottom = Math.max(PAD, window.innerHeight - h - PAD);
+    offsetRef.current = {
+      x: Math.min(maxRight, Math.max(PAD, offsetRef.current.x)),
+      y: Math.min(maxBottom, Math.max(PAD, offsetRef.current.y)),
+    };
+    panel.style.right = offsetRef.current.x + 'px';
+    panel.style.bottom = offsetRef.current.y + 'px';
+  }, []);
+
+  React.useEffect(() => {
+    if (!open) return;
+    clampToViewport();
+    if (typeof ResizeObserver === 'undefined') {
+      window.addEventListener('resize', clampToViewport);
+      return () => window.removeEventListener('resize', clampToViewport);
+    }
+    const ro = new ResizeObserver(clampToViewport);
+    ro.observe(document.documentElement);
+    return () => ro.disconnect();
+  }, [open, clampToViewport]);
+
+  React.useEffect(() => {
+    const onMsg = (e) => {
+      const t = e?.data?.type;
+      if (t === '__activate_edit_mode') setOpen(true);
+      else if (t === '__deactivate_edit_mode') setOpen(false);
+    };
+    window.addEventListener('message', onMsg);
+    window.parent.postMessage({ type: '__edit_mode_available' }, '*');
+    return () => window.removeEventListener('message', onMsg);
+  }, []);
+
+  const dismiss = () => {
+    setOpen(false);
+    window.parent.postMessage({ type: '__edit_mode_dismissed' }, '*');
+  };
+
+  const onDragStart = (e) => {
+    const panel = dragRef.current;
+    if (!panel) return;
+    const r = panel.getBoundingClientRect();
+    const sx = e.clientX, sy = e.clientY;
+    const startRight = window.innerWidth - r.right;
+    const startBottom = window.innerHeight - r.bottom;
+    const move = (ev) => {
+      offsetRef.current = {
+        x: startRight - (ev.clientX - sx),
+        y: startBottom - (ev.clientY - sy),
+      };
+      clampToViewport();
+    };
+    const up = () => {
+      window.removeEventListener('mousemove', move);
+      window.removeEventListener('mouseup', up);
+    };
+    window.addEventListener('mousemove', move);
+    window.addEventListener('mouseup', up);
+  };
+
+  if (!open) return null;
+  return (
+    <>
+      <style>{__TWEAKS_STYLE}</style>
+      <div ref={dragRef} className="twk-panel" data-noncommentable=""
+           style={{ right: offsetRef.current.x, bottom: offsetRef.current.y }}>
+        <div className="twk-hd" onMouseDown={onDragStart}>
+          <b>{title}</b>
+          <button className="twk-x" aria-label="Close tweaks"
+                  onMouseDown={(e) => e.stopPropagation()}
+                  onClick={dismiss}>✕</button>
+        </div>
+        <div className="twk-body">
+          {children}
+          {hasDeckStage && railEnabled && !noDeckControls && (
+            <TweakSection label="Deck">
+              <TweakToggle label="Thumbnail rail" value={railVisible} onChange={toggleRail} />
+            </TweakSection>
+          )}
+        </div>
+      </div>
+    </>
+  );
+}
+
+// ── Layout helpers ──────────────────────────────────────────────────────────
+
+function TweakSection({ label, children }) {
+  return (
+    <>
+      <div className="twk-sect">{label}</div>
+      {children}
+    </>
+  );
+}
+
+function TweakRow({ label, value, children, inline = false }) {
+  return (
+    <div className={inline ? 'twk-row twk-row-h' : 'twk-row'}>
+      <div className="twk-lbl">
+        <span>{label}</span>
+        {value != null && <span className="twk-val">{value}</span>}
+      </div>
+      {children}
+    </div>
+  );
+}
+
+// ── Controls ────────────────────────────────────────────────────────────────
+
+function TweakSlider({ label, value, min = 0, max = 100, step = 1, unit = '', onChange }) {
+  return (
+    <TweakRow label={label} value={`${value}${unit}`}>
+      <input type="range" className="twk-slider" min={min} max={max} step={step}
+             value={value} onChange={(e) => onChange(Number(e.target.value))} />
+    </TweakRow>
+  );
+}
+
+function TweakToggle({ label, value, onChange }) {
+  return (
+    <div className="twk-row twk-row-h">
+      <div className="twk-lbl"><span>{label}</span></div>
+      <button type="button" className="twk-toggle" data-on={value ? '1' : '0'}
+              role="switch" aria-checked={!!value}
+              onClick={() => onChange(!value)}><i /></button>
+    </div>
+  );
+}
+
+function TweakRadio({ label, value, options, onChange }) {
+  const trackRef = React.useRef(null);
+  const [dragging, setDragging] = React.useState(false);
+  // The active value is read by pointer-move handlers attached for the lifetime
+  // of a drag — ref it so a stale closure doesn't fire onChange for every move.
+  const valueRef = React.useRef(value);
+  valueRef.current = value;
+
+  // Segments wrap mid-word once per-segment width runs out. The track is
+  // ~248px (280 panel − 28 body pad − 4 seg pad), each button loses 12px
+  // to its own padding, and 11.5px system-ui averages ~6.3px/char — so 2
+  // options fit ~16 chars each, 3 fit ~10. Past that (or >3 options), fall
+  // back to a dropdown rather than wrap.
+  const labelLen = (o) => String(typeof o === 'object' ? o.label : o).length;
+  const maxLen = options.reduce((m, o) => Math.max(m, labelLen(o)), 0);
+  const fitsAsSegments = maxLen <= ({ 2: 16, 3: 10 }[options.length] ?? 0);
+  if (!fitsAsSegments) {
+    // <select> emits strings — map back to the original option value so the
+    // fallback stays type-preserving (numbers, booleans) like the segment path.
+    const resolve = (s) => {
+      const m = options.find((o) => String(typeof o === 'object' ? o.value : o) === s);
+      return m === undefined ? s : typeof m === 'object' ? m.value : m;
+    };
+    return <TweakSelect label={label} value={value} options={options}
+                        onChange={(s) => onChange(resolve(s))} />;
+  }
+  const opts = options.map((o) => (typeof o === 'object' ? o : { value: o, label: o }));
+  const idx = Math.max(0, opts.findIndex((o) => o.value === value));
+  const n = opts.length;
+
+  const segAt = (clientX) => {
+    const r = trackRef.current.getBoundingClientRect();
+    const inner = r.width - 4;
+    const i = Math.floor(((clientX - r.left - 2) / inner) * n);
+    return opts[Math.max(0, Math.min(n - 1, i))].value;
+  };
+
+  const onPointerDown = (e) => {
+    setDragging(true);
+    const v0 = segAt(e.clientX);
+    if (v0 !== valueRef.current) onChange(v0);
+    const move = (ev) => {
+      if (!trackRef.current) return;
+      const v = segAt(ev.clientX);
+      if (v !== valueRef.current) onChange(v);
+    };
+    const up = () => {
+      setDragging(false);
+      window.removeEventListener('pointermove', move);
+      window.removeEventListener('pointerup', up);
+    };
+    window.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', up);
+  };
+
+  return (
+    <TweakRow label={label}>
+      <div ref={trackRef} role="radiogroup" onPointerDown={onPointerDown}
+           className={dragging ? 'twk-seg dragging' : 'twk-seg'}>
+        <div className="twk-seg-thumb"
+             style={{ left: `calc(2px + ${idx} * (100% - 4px) / ${n})`,
+                      width: `calc((100% - 4px) / ${n})` }} />
+        {opts.map((o) => (
+          <button key={o.value} type="button" role="radio" aria-checked={o.value === value}>
+            {o.label}
+          </button>
+        ))}
+      </div>
+    </TweakRow>
+  );
+}
+
+function TweakSelect({ label, value, options, onChange }) {
+  return (
+    <TweakRow label={label}>
+      <select className="twk-field" value={value} onChange={(e) => onChange(e.target.value)}>
+        {options.map((o) => {
+          const v = typeof o === 'object' ? o.value : o;
+          const l = typeof o === 'object' ? o.label : o;
+          return <option key={v} value={v}>{l}</option>;
+        })}
+      </select>
+    </TweakRow>
+  );
+}
+
+function TweakText({ label, value, placeholder, onChange }) {
+  return (
+    <TweakRow label={label}>
+      <input className="twk-field" type="text" value={value} placeholder={placeholder}
+             onChange={(e) => onChange(e.target.value)} />
+    </TweakRow>
+  );
+}
+
+function TweakNumber({ label, value, min, max, step = 1, unit = '', onChange }) {
+  const clamp = (n) => {
+    if (min != null && n < min) return min;
+    if (max != null && n > max) return max;
+    return n;
+  };
+  const startRef = React.useRef({ x: 0, val: 0 });
+  const onScrubStart = (e) => {
+    e.preventDefault();
+    startRef.current = { x: e.clientX, val: value };
+    const decimals = (String(step).split('.')[1] || '').length;
+    const move = (ev) => {
+      const dx = ev.clientX - startRef.current.x;
+      const raw = startRef.current.val + dx * step;
+      const snapped = Math.round(raw / step) * step;
+      onChange(clamp(Number(snapped.toFixed(decimals))));
+    };
+    const up = () => {
+      window.removeEventListener('pointermove', move);
+      window.removeEventListener('pointerup', up);
+    };
+    window.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', up);
+  };
+  return (
+    <div className="twk-num">
+      <span className="twk-num-lbl" onPointerDown={onScrubStart}>{label}</span>
+      <input type="number" value={value} min={min} max={max} step={step}
+             onChange={(e) => onChange(clamp(Number(e.target.value)))} />
+      {unit && <span className="twk-num-unit">{unit}</span>}
+    </div>
+  );
+}
+
+// Relative-luminance contrast pick — checkmarks drawn over a swatch need to
+// read on both #111 and #fafafa without per-option configuration. Hex input
+// only (#rgb / #rrggbb); named or rgb()/hsl() colors fall through to "light".
+function __twkIsLight(hex) {
+  const h = String(hex).replace('#', '');
+  const x = h.length === 3 ? h.replace(/./g, (c) => c + c) : h.padEnd(6, '0');
+  const n = parseInt(x.slice(0, 6), 16);
+  if (Number.isNaN(n)) return true;
+  const r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+  return r * 299 + g * 587 + b * 114 > 148000;
+}
+
+const __TwkCheck = ({ light }) => (
+  <svg viewBox="0 0 14 14" aria-hidden="true">
+    <path d="M3 7.2 5.8 10 11 4.2" fill="none" strokeWidth="2.2"
+          strokeLinecap="round" strokeLinejoin="round"
+          stroke={light ? 'rgba(0,0,0,.78)' : '#fff'} />
+  </svg>
+);
+
+// TweakColor — curated color/palette picker. Each option is either a single
+// hex string or an array of 1-5 hex strings; the card adapts — a lone color
+// renders solid, a palette renders colors[0] as the hero (left ~2/3) with the
+// rest stacked in a sharp column on the right. onChange emits the
+// option in the shape it was passed (string stays string, array stays array).
+// Without options it falls back to the native color input for back-compat.
+function TweakColor({ label, value, options, onChange }) {
+  if (!options || !options.length) {
+    return (
+      <div className="twk-row twk-row-h">
+        <div className="twk-lbl"><span>{label}</span></div>
+        <input type="color" className="twk-swatch" value={value}
+               onChange={(e) => onChange(e.target.value)} />
+      </div>
+    );
+  }
+  // Native <input type=color> emits lowercase hex per the HTML spec, so
+  // compare case-insensitively. String() guards JSON.stringify(undefined),
+  // which returns the primitive undefined (no .toLowerCase).
+  const key = (o) => String(JSON.stringify(o)).toLowerCase();
+  const cur = key(value);
+  return (
+    <TweakRow label={label}>
+      <div className="twk-chips" role="radiogroup">
+        {options.map((o, i) => {
+          const colors = Array.isArray(o) ? o : [o];
+          const [hero, ...rest] = colors;
+          const sup = rest.slice(0, 4);
+          const on = key(o) === cur;
+          return (
+            <button key={i} type="button" className="twk-chip" role="radio"
+                    aria-checked={on} data-on={on ? '1' : '0'}
+                    aria-label={colors.join(', ')} title={colors.join(' · ')}
+                    style={{ background: hero }}
+                    onClick={() => onChange(o)}>
+              {sup.length > 0 && (
+                <span>
+                  {sup.map((c, j) => <i key={j} style={{ background: c }} />)}
+                </span>
+              )}
+              {on && <__TwkCheck light={__twkIsLight(hero)} />}
+            </button>
+          );
+        })}
+      </div>
+    </TweakRow>
+  );
+}
+
+function TweakButton({ label, onClick, secondary = false }) {
+  return (
+    <button type="button" className={secondary ? 'twk-btn secondary' : 'twk-btn'}
+            onClick={onClick}>{label}</button>
+  );
+}
+
+Object.assign(window, {
+  useTweaks, TweaksPanel, TweakSection, TweakRow,
+  TweakSlider, TweakToggle, TweakRadio, TweakSelect,
+  TweakText, TweakNumber, TweakColor, TweakButton,
+});
+
+</script>
+  <script type="text/babel">
+// Shared small components (logo, badges, polaroid frames, tape, dividers)
+
+const GOTOP_BLUE = "#00A7DB";
+
+// GOTOP wordmark — original interpretation, simple geometric
+function GotopLogo({ size = 56, mono = false }) {
+  const src = mono ? "logo-gotop-white.png" : "logo-gotop.png";
+  // Native aspect 201 × 43
+  const h = size * 0.62;
+  const w = h * (201 / 43);
+  return (
+    <div style={{ display: "inline-flex", alignItems: "center", gap: 14 }}>
+      <img src={src} alt="GOTOP"
+      style={{ ...{ height: h, width: w, display: "block" }, height: "25px", width: "114px" }} />
+      <div style={{
+        width: 1, height: Math.max(h * 0.85, 24),
+        background: mono ? "rgba(255,255,255,.25)" : "rgba(17,36,58,.18)"
+      }} />
+      <div style={{
+        fontFamily: "Noto Sans TC, sans-serif",
+        fontSize: 18,
+        fontWeight: 600,
+        letterSpacing: ".04em",
+        color: mono ? "var(--cream)" : "var(--ink)",
+        lineHeight: 1.2,
+        whiteSpace: "nowrap"
+      }}>碁峯資訊股份有限公司</div>
+    </div>);
+
+}
+
+// Reveal-on-scroll: returns [ref, className]
+// Re-triggers: hides again when scrolled away, replays on re-entry.
+function useReveal(threshold = 0.15) {
+  const ref = React.useRef(null);
+  const [visible, setVisible] = React.useState(false);
+  React.useEffect(() => {
+    const el = ref.current; if (!el) return;
+    const io = new IntersectionObserver(([e]) => {
+      setVisible(e.isIntersecting);
+    }, { threshold });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [threshold]);
+  return [ref, visible ? "reveal is-visible" : "reveal"];
+}
+
+// Polaroid frame with optional tape, caption, rotation
+function Polaroid({ src, caption, rot = -3, tape = "top", w = 240, children, style = {}, onClick }) {
+  return (
+    <div onClick={onClick} className="polaroid" style={{
+      position: "relative", width: w, padding: "12px 12px 36px", background: "var(--paper)",
+      boxShadow: "0 12px 28px rgba(17,36,58,.18), 0 2px 6px rgba(17,36,58,.08)",
+      "--rot": `${rot}deg`, ...style
+    }}>
+      {tape && <Tape position={tape} />}
+      <div style={{
+        width: "100%", aspectRatio: "1 / 1", background: "var(--cream-deep)",
+        backgroundImage: src ? `url(${src})` : "linear-gradient(135deg, #d8e9f2, #f1e9d6)",
+        backgroundSize: "cover", backgroundPosition: "center",
+        position: "relative", overflow: "hidden"
+      }}>
+        {children}
+      </div>
+      {caption &&
+      <div className="hand" style={{
+        marginTop: 10, textAlign: "center", fontSize: 18, color: "var(--ink)",
+        letterSpacing: ".02em"
+      }}>{caption}</div>
+      }
+    </div>);
+
+}
+
+function Tape({ position = "top", color = "var(--tape)", rot = -8 }) {
+  const base = {
+    position: "absolute", width: 78, height: 22, background: color, opacity: 0.85,
+    border: "1px dashed rgba(0,0,0,.06)",
+    boxShadow: "0 2px 4px rgba(0,0,0,.08)",
+    backgroundImage: "linear-gradient(transparent 0, transparent 49%, rgba(255,255,255,.4) 49%, rgba(255,255,255,.4) 51%, transparent 51%)",
+    backgroundSize: "8px 100%"
+  };
+  const map = {
+    top: { top: -10, left: "50%", transform: `translateX(-50%) rotate(${rot}deg)` },
+    "top-left": { top: -10, left: -16, transform: `rotate(${-25}deg)` },
+    "top-right": { top: -10, right: -16, transform: `rotate(${25}deg)` }
+  };
+  return <div style={{ ...base, ...map[position] }} />;
+}
+
+function Sticker({ children, color = "var(--accent)", rot = -4, style = {} }) {
+  return (
+    <span className="sticker" style={{
+      padding: "6px 12px", borderRadius: 999,
+      background: color, color: "#fff", fontWeight: 600, fontSize: 13,
+      "--rot": `${rot}deg`,
+      boxShadow: "0 4px 10px rgba(196,106,31,.35), inset 0 -2px 0 rgba(0,0,0,.12)",
+      letterSpacing: ".04em", whiteSpace: "nowrap", ...style
+    }}>{children}</span>);
+
+}
+
+function Tag({ children, tone = "brand", style = {} }) {
+  const tones = {
+    brand: { bg: "var(--brand)", fg: "#fff" },
+    accent: { bg: "var(--accent)", fg: "#fff" },
+    soft: { bg: "var(--brand-soft)", fg: "var(--brand-deep)" },
+    cream: { bg: "var(--cream-deep)", fg: "var(--ink)" },
+    outline: { bg: "transparent", fg: "var(--ink)", border: "1px solid var(--ink)" }
+  };
+  const t = tones[tone] || tones.brand;
+  return (
+    <span className="tag" style={{
+      padding: "3px 10px", borderRadius: 999,
+      background: t.bg, color: t.fg, fontSize: 11, fontWeight: 600,
+      letterSpacing: ".08em", whiteSpace: "nowrap", border: t.border || "none", ...style
+    }}>{children}</span>);
+
+}
+
+// Wavy divider with brand water-vibe
+function Wave({ flip = false, color = "var(--brand)", opacity = 0.15 }) {
+  return (
+    <svg width="100%" height="40" viewBox="0 0 1200 40" preserveAspectRatio="none"
+    style={{ display: "block", transform: flip ? "scaleY(-1)" : "none" }}>
+      <path d="M0 20 Q 150 0 300 20 T 600 20 T 900 20 T 1200 20 V 40 H 0 Z"
+      fill={color} opacity={opacity} />
+      <path d="M0 28 Q 200 12 400 28 T 800 28 T 1200 28 V 40 H 0 Z"
+      fill={color} opacity={opacity * 0.6} />
+    </svg>);
+
+}
+
+// Drawn arrow that looks like a marker
+function HandArrow({ rot = 0, length = 60, color = "var(--ink)", style = {} }) {
+  return (
+    <svg width={length} height="22" viewBox="0 0 80 22" style={{ transform: `rotate(${rot}deg)`, ...style }}>
+      <path d="M3 13 Q 25 4 50 12 Q 60 14 70 11"
+      stroke={color} strokeWidth="2" fill="none" strokeLinecap="round" />
+      <path d="M62 6 L72 11 L62 16" stroke={color} strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>);
+
+}
+
+// Decorative dotted line
+function Dots({ vertical = false, length = 60, color = "var(--ink-soft)" }) {
+  const style = vertical ?
+  { width: 2, height: length, background: `radial-gradient(circle, ${color} 1.5px, transparent 1.5px) 0 0/2px 6px repeat-y` } :
+  { height: 2, width: length, background: `radial-gradient(circle, ${color} 1.5px, transparent 1.5px) 0 0/6px 2px repeat-x` };
+  return <div style={style} />;
+}
+
+Object.assign(window, { GotopLogo, Polaroid, Tape, Sticker, Tag, Wave, HandArrow, Dots, GOTOP_BLUE, useReveal });
+</script>
+  <script type="text/babel">
+// Hero, Countdown, Weather, Sticky Nav
+
+// ─── Easing scroll ──────────────────────────────────────────────
+function easeInOutCubic(t) {
+  return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+}
+function smoothScrollTo(targetY, duration = 900) {
+  const startY = window.pageYOffset;
+  const diff = targetY - startY;
+  let start = null;
+  const step = (ts) => {
+    if (start === null) start = ts;
+    const elapsed = ts - start;
+    const t = Math.min(1, elapsed / duration);
+    window.scrollTo(0, startY + diff * easeInOutCubic(t));
+    if (t < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+function scrollToAnchor(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const navH = 84;
+  const y = el.getBoundingClientRect().top + window.pageYOffset - navH;
+  smoothScrollTo(y, 1100);
+}
+
+// ─── Countdown ──────────────────────────────────────────────
+function useCountdown(targetISO) {
+  const [now, setNow] = React.useState(() => new Date());
+  React.useEffect(() => {
+    const id = setInterval(() => setNow(new Date()), 1000);
+    return () => clearInterval(id);
+  }, []);
+  const target = new Date(targetISO + "T07:00:00+08:00");
+  let diff = Math.max(0, target.getTime() - now.getTime());
+  const d = Math.floor(diff / 86400000); diff -= d * 86400000;
+  const h = Math.floor(diff / 3600000);  diff -= h * 3600000;
+  const m = Math.floor(diff / 60000);    diff -= m * 60000;
+  const s = Math.floor(diff / 1000);
+  return { d, h, m, s };
+}
+function CountdownUnit({ value, label }) {
+  return (
+    <div style={{
+      background: "var(--paper)", borderRadius: 14, padding: "14px 18px",
+      minWidth: 88, textAlign: "center",
+      border: "1px solid rgba(17,36,58,.08)",
+      boxShadow: "0 6px 18px rgba(17,36,58,.06)",
+    }}>
+      <div className="serif" style={{
+        fontSize: 44, fontWeight: 700, color: "var(--brand-deep)",
+        lineHeight: 1, fontVariantNumeric: "tabular-nums",
+      }}>{String(value).padStart(2, "0")}</div>
+      <div style={{ fontSize: 11, color: "var(--ink-soft)", letterSpacing: ".2em", marginTop: 6 }}>{label}</div>
+    </div>
+  );
+}
+function Countdown({ targetISO }) {
+  const { d, h, m, s } = useCountdown(targetISO);
+  return (
+    <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
+      <CountdownUnit value={d} label="DAYS" />
+      <span style={{ color: "var(--brand-deep)", opacity: .4 }}>:</span>
+      <CountdownUnit value={h} label="HRS" />
+      <span style={{ color: "var(--brand-deep)", opacity: .4 }}>:</span>
+      <CountdownUnit value={m} label="MIN" />
+      <span style={{ color: "var(--brand-deep)", opacity: .4 }}>:</span>
+      <CountdownUnit value={s} label="SEC" />
+    </div>
+  );
+}
+
+// ─── Weather ──────────────────────────────────────────────
+function WeatherIcon({ kind, size = 36 }) {
+  const stroke = "var(--brand-deep)";
+  const sun = <circle cx="18" cy="18" r="6" fill="var(--accent)" />;
+  const rays = [0, 45, 90, 135, 180, 225, 270, 315].map(a => {
+    const r1 = 8.5, r2 = 12.5;
+    const rad = a * Math.PI / 180;
+    return <line key={a} x1={18 + Math.cos(rad)*r1} y1={18 + Math.sin(rad)*r1}
+      x2={18 + Math.cos(rad)*r2} y2={18 + Math.sin(rad)*r2}
+      stroke="var(--accent)" strokeWidth="2" strokeLinecap="round" />;
+  });
+  const cloud = <path d="M9 22 Q 6 22 6 18 Q 6 14 11 14 Q 12 10 17 10 Q 23 10 24 15 Q 29 15 29 19 Q 29 22 26 22 Z"
+    fill="var(--paper)" stroke={stroke} strokeWidth="1.5" />;
+  const drops = [0,1,2].map(i =>
+    <path key={i} d={`M${12+i*4} 26 L${11+i*4} 30`} stroke={stroke} strokeWidth="2" strokeLinecap="round" />
+  );
+  if (kind === "sun") return <svg width={size} height={size} viewBox="0 0 36 36">{rays}{sun}</svg>;
+  if (kind === "cloud-sun") return <svg width={size} height={size} viewBox="0 0 36 36"><circle cx="24" cy="12" r="5" fill="var(--accent)" />{cloud}</svg>;
+  return <svg width={size} height={size} viewBox="0 0 36 36">{cloud}{drops}</svg>;
+}
+function Weather() {
+  return (
+    <div style={{
+      background: "var(--paper)", borderRadius: 18, padding: "18px 22px",
+      border: "1px solid rgba(17,36,58,.08)",
+      boxShadow: "0 8px 24px rgba(17,36,58,.06)",
+      display: "flex", flexDirection: "column", gap: 12, width: 320,
+      position: "relative",
+    }}>
+      {/* Sticker tucked into the corner of the card */}
+      <div style={{ position: "absolute", top: -14, right: -14, zIndex: 2 }}>
+        <Sticker color="var(--accent)" rot={6} style={{ fontSize: 12, padding: "6px 12px" }}>
+          ☀ 預計 30–33°C
+        </Sticker>
+      </div>
+      <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between" }}>
+        <div style={{ fontSize: 12, color: "var(--ink-soft)", letterSpacing: ".25em" }}>TAINAN 台南 ・ 3-DAY</div>
+        <div className="hand" style={{ fontSize: 16, color: "var(--brand-deep)" }}>weather.cwa</div>
+      </div>
+      <div style={{ display: "flex", gap: 10, justifyContent: "space-between" }}>
+        {window.WEATHER.map((w, i) => (
+          <div key={i} style={{ flex: 1, padding: "8px 6px", borderRadius: 10,
+            background: i === 0 ? "var(--brand-soft)" : "transparent",
+            textAlign: "center", border: "1px solid rgba(17,36,58,.04)" }}>
+            <div style={{ fontSize: 11, color: "var(--ink-soft)", marginBottom: 6, fontWeight: 600 }}>{w.day}</div>
+            <div style={{ display: "flex", justifyContent: "center", marginBottom: 4 }}>
+              <WeatherIcon kind={w.icon} size={34} />
+            </div>
+            <div style={{ fontSize: 13, fontWeight: 600 }}>{w.hi}° <span style={{ color: "var(--ink-soft)", fontWeight: 400 }}>/{w.lo}°</span></div>
+            <div style={{ fontSize: 10, color: "var(--ink-soft)", marginTop: 2 }}>{w.label}</div>
+            <div style={{ fontSize: 9, color: "var(--brand)", marginTop: 2, fontWeight: 600 }}>☂︎ {w.pop}%</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// ─── Sticky top nav ──────────────────────────────────────────────
+function NavDayPill({ n, label, color, onClick, active }) {
+  const [hover, setHover] = React.useState(false);
+  return (
+    <button onClick={onClick}
+      onMouseEnter={() => setHover(true)}
+      onMouseLeave={() => setHover(false)}
+      style={{
+        position: "relative", padding: "9px 16px 9px 38px",
+        background: (hover || active) ? color : "transparent",
+        color: (hover || active) ? "#fff" : "var(--ink)",
+        border: "1.5px solid",
+        borderColor: (hover || active) ? color : "rgba(17,36,58,.18)",
+        borderRadius: 999, cursor: "pointer", fontFamily: "inherit",
+        fontSize: 15, fontWeight: 600, letterSpacing: ".04em",
+        transform: hover ? "translateY(-2px) rotate(-2deg)" : "translateY(0) rotate(0)",
+        transition: "all .22s cubic-bezier(.34,1.56,.64,1)",
+        boxShadow: (hover || active) ? `0 6px 14px ${color}55` : "none",
+      }}>
+      <span style={{
+        position: "absolute", left: 6, top: "50%",
+        transform: "translateY(-50%)",
+        width: 26, height: 26, borderRadius: "50%",
+        background: (hover || active) ? "rgba(255,255,255,.25)" : color,
+        color: "#fff", display: "flex", alignItems: "center", justifyContent: "center",
+        fontFamily: "Inter, serif", fontWeight: 800, fontSize: 11,
+        letterSpacing: 0,
+      }}>D{n}</span>
+      {label}
+    </button>
+  );
+}
+
+function NavSimpleLink({ label, onClick }) {
+  const [hover, setHover] = React.useState(false);
+  return (
+    <button onClick={onClick}
+      onMouseEnter={() => setHover(true)}
+      onMouseLeave={() => setHover(false)}
+      style={{
+        position: "relative", padding: "8px 14px",
+        background: "transparent", border: "none", cursor: "pointer",
+        fontFamily: "inherit", color: "var(--ink)",
+        fontSize: 16, fontWeight: 500, letterSpacing: ".06em",
+      }}>
+      {label}
+      <span style={{
+        position: "absolute", left: 14, right: 14, bottom: 4, height: 6,
+        background: "var(--accent)", opacity: hover ? 0.5 : 0,
+        transform: hover ? "scaleX(1)" : "scaleX(0)",
+        transformOrigin: "left",
+        transition: "all .25s ease",
+        zIndex: -1, borderRadius: 2,
+      }} />
+    </button>
+  );
+}
+
+function StickyNav() {
+  const [scrolled, setScrolled] = React.useState(false);
+  const [activeDay, setActiveDay] = React.useState(0);
+
+  React.useEffect(() => {
+    const onScroll = () => {
+      setScrolled(window.pageYOffset > 40);
+      // Determine which day section is in view
+      let current = 0;
+      for (let i = 1; i <= 3; i++) {
+        const el = document.getElementById(`day-${i}`);
+        if (!el) continue;
+        const top = el.getBoundingClientRect().top;
+        if (top <= 140) current = i;
+      }
+      setActiveDay(current);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const goDay = (n) => scrollToAnchor(`day-${n}`);
+
+  return (
+    <nav style={{
+      position: "sticky", top: 0, zIndex: 50,
+      padding: "14px 56px",
+      background: scrolled ? "rgba(255,253,248,.88)" : "transparent",
+      backdropFilter: scrolled ? "blur(16px) saturate(160%)" : "none",
+      WebkitBackdropFilter: scrolled ? "blur(16px) saturate(160%)" : "none",
+      borderBottom: scrolled ? "1px solid rgba(17,36,58,.08)" : "1px solid transparent",
+      transition: "background .25s ease, border-color .25s ease",
+    }}>
+      <div style={{ maxWidth: 1400, margin: "0 auto",
+        display: "flex", alignItems: "center", justifyContent: "space-between", gap: 24 }}>
+        <a href="#top" onClick={(e) => { e.preventDefault(); smoothScrollTo(0, 1100); }}
+          style={{ textDecoration: "none", display: "block", flexShrink: 0 }}>
+          <GotopLogo size={60} />
+        </a>
+
+        <div style={{ display: "flex", gap: 14, alignItems: "center" }}>
+          <NavDayPill n={1} label="第一天" color="var(--brand)"
+            onClick={() => goDay(1)} active={activeDay === 1} />
+          <NavDayPill n={2} label="第二天" color="var(--accent)"
+            onClick={() => goDay(2)} active={activeDay === 2} />
+          <NavDayPill n={3} label="第三天" color="var(--brand-deep)"
+            onClick={() => goDay(3)} active={activeDay === 3} />
+
+          <div style={{ width: 1, height: 28, background: "rgba(17,36,58,.15)", margin: "0 4px" }} />
+
+          <NavSimpleLink label="地圖" onClick={() => scrollToAnchor("地圖")} />
+          <NavSimpleLink label="酒店" onClick={() => scrollToAnchor("酒店")} />
+          <NavSimpleLink label="FAQ" onClick={() => scrollToAnchor("FAQ")} />
+        </div>
+      </div>
+    </nav>
+  );
+}
+
+// ─── Hero ──────────────────────────────────────────────
+function Hero() {
+  const info = window.TRIP_INFO;
+  const [leftRef, leftCls] = useReveal(0.1);
+  return (
+    <section id="top" data-screen-label="Hero" style={{
+      position: "relative", minHeight: "92vh",
+      padding: "20px 56px 80px",
+      background: `
+        radial-gradient(ellipse at 80% 10%, rgba(0,167,219,.18), transparent 50%),
+        radial-gradient(ellipse at 10% 80%, rgba(244,162,76,.12), transparent 50%),
+        var(--cream)
+      `,
+      overflow: "hidden",
+      marginTop: -84, /* let nav float above hero */
+      paddingTop: 104,
+    }}>
+      <div style={{
+        maxWidth: 1400, margin: "0 auto",
+        display: "grid", gridTemplateColumns: "1.15fr 1fr", gap: 60,
+        alignItems: "start", position: "relative", zIndex: 4,
+      }}>
+
+        {/* ── LEFT: title + countdown ── */}
+        <div ref={leftRef} className={leftCls} style={{ paddingTop: 40 }}>
+          <div style={{ display: "flex", gap: 10, marginBottom: 24 }}>
+            <Tag tone="brand">2026 GOTOP 員工旅遊</Tag>
+            <Tag tone="outline">3 days · 2 nights</Tag>
+          </div>
+
+          <h1 className="serif" style={{
+            fontSize: 86, lineHeight: 1.05, margin: 0,
+            fontWeight: 700, letterSpacing: ".01em",
+            color: "var(--ink)",
+          }}>
+            <span className="hero-line hero-line-1">
+              <span className="ch">府</span>
+              <span className="ch">城</span>
+              <span className="ch hero-accent" style={{ color: "var(--brand)" }}>印</span>
+              <span className="ch hero-accent" style={{ color: "var(--brand)" }}>象</span>
+              <span className="ch">．</span>
+            </span><br/>
+            <span className="hero-line hero-line-2">
+              <span className="ch">樂</span>
+              <span className="ch">活</span>
+              <span className="ch">水</span>
+              <span className="ch">岸</span>
+            </span><br/>
+            <span className="hero-line hero-line-3" style={{ position: "relative" }}>
+              <span className="ch">質</span>
+              <span className="ch">感</span>
+              <span className="ch">慢</span>
+              <span className="ch">旅</span>
+              <svg style={{ position: "absolute", bottom: -10, left: 0, width: "100%" }}
+                height="18" viewBox="0 0 400 18" preserveAspectRatio="none">
+                <path className="underline-marker" d="M5 12 Q 100 2 200 10 T 395 8" stroke="var(--accent)" strokeWidth="4"
+                  fill="none" strokeLinecap="round" opacity="0.85"/>
+              </svg>
+            </span>
+          </h1>
+
+          <p style={{ fontSize: 17, lineHeight: 1.8, color: "var(--ink-soft)",
+            marginTop: 36, maxWidth: 540 }}>
+            從青鯤鯓的喊魚聲、亞馬遜般的紅樹林綠色隧道，到全台唯一的遊艇酒店無邊際泳池；
+            走進安平樹屋的時間縫隙、林百貨的舊式電梯、奇美博物館的無國界美學殿堂。
+            <br/><br/>
+            這個七月，讓我們一起把工作放遠、把生活靠近。
+          </p>
+
+          <div style={{ display: "flex", alignItems: "center", gap: 24, marginTop: 40 }}>
+            <div>
+              <div style={{ fontSize: 11, color: "var(--ink-soft)", letterSpacing: ".25em", marginBottom: 6 }}>DEPARTURE</div>
+              <div className="serif" style={{ fontSize: 22, fontWeight: 600 }}>
+                2026.07.10 <span style={{ color: "var(--ink-soft)" }}>—</span> 07.12
+              </div>
+            </div>
+            <div style={{ width: 1, height: 36, background: "rgba(17,36,58,.15)" }} />
+            <div>
+              <div style={{ fontSize: 11, color: "var(--ink-soft)", letterSpacing: ".25em", marginBottom: 6 }}>STAY</div>
+              <div className="serif" style={{ fontSize: 22, fontWeight: 600 }}>
+                安平福爾摩沙遊艇酒店
+              </div>
+            </div>
+          </div>
+
+          <div style={{ marginTop: 40 }}>
+            <div style={{ fontSize: 11, color: "var(--ink-soft)", letterSpacing: ".25em", marginBottom: 12 }}>
+              ⏱ 距離出發還有
+            </div>
+            <Countdown targetISO={info.startDate} />
+          </div>
+        </div>
+
+        {/* ── RIGHT: weather at top-right; polaroids below ── */}
+        <div style={{ position: "relative", height: 720 }}>
+
+          {/* weather + sticker at top */}
+          <div style={{ position: "absolute", top: 0, right: 0, zIndex: 7 }}>
+            <Weather />
+          </div>
+
+          {/* Chimei sits low-left and BEHIND the yacht */}
+          <div className="polaroid-float-3" style={{ position: "absolute", top: 430, left: 0, zIndex: 3 }}>
+            <Polaroid src={window.IMAGES["chimei-museum"]} caption="奇美博物館" rot={-3} w={250} tape="top-left" />
+          </div>
+
+          {/* Yacht IN FRONT, its bottom edge clipping chimei's top */}
+          <div className="polaroid-float" style={{ position: "absolute", top: 200, left: 80, zIndex: 6 }}>
+            <Polaroid src={window.IMAGES.yacht} caption="安平遊艇酒店" rot={-5} w={260} tape="top" />
+          </div>
+
+          {/* Mangrove on the right */}
+          <div className="polaroid-float-2" style={{ position: "absolute", top: 340, right: 0, zIndex: 4 }}>
+            <Polaroid src={window.IMAGES["mangrove"]} caption="綠色隧道．Day 1" rot={6} w={240} tape="top-right" />
+          </div>
+        </div>
+      </div>
+
+      <div style={{ position: "absolute", bottom: 0, left: 0, right: 0 }}>
+        <Wave color="var(--brand)" opacity={0.12} />
+      </div>
+    </section>
+  );
+}
+
+Object.assign(window, { Hero, Countdown, Weather, StickyNav, smoothScrollTo, scrollToAnchor });
+
+</script>
+  <script type="text/babel">
+// Day-by-day itinerary timeline with A/B choice cards
+
+function DayHeader({ day, title, subtitle, date, color }) {
+  const colorMap = {
+    ocean: { bg: "var(--brand)",     fg: "#fff",        accent: "var(--brand-soft)" },
+    sand:  { bg: "var(--accent)",    fg: "#fff",        accent: "var(--cream-deep)" },
+    warm:  { bg: "var(--brand-deep)",fg: "#fff",        accent: "var(--brand-soft)" },
+  };
+  const c = colorMap[color] || colorMap.ocean;
+  const [ref, cls] = useReveal();
+  return (
+    <div ref={ref} className={cls} style={{
+      display: "grid", gridTemplateColumns: "auto 1fr auto", alignItems: "center",
+      gap: 28, padding: "24px 0", borderBottom: "1px solid rgba(17,36,58,.1)",
+      marginBottom: 40,
+    }}>
+      <div className="day-badge" style={{
+        background: c.bg, color: c.fg, width: 100, height: 100, borderRadius: 18,
+        display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center",
+        boxShadow: "0 8px 20px rgba(0,0,0,.15)",
+        "--rot": "-3deg",
+        transform: "rotate(-3deg)",
+      }}>
+        <div className="hand" style={{ fontSize: 22, opacity: .85 }}>Day</div>
+        <div className="serif" style={{ fontSize: 56, fontWeight: 700, lineHeight: .9 }}>{day}</div>
+      </div>
+      <div>
+        <div style={{ fontSize: 12, color: "var(--ink-soft)", letterSpacing: ".25em", marginBottom: 8 }}>
+          {date}
+        </div>
+        <h2 className="serif" style={{ fontSize: 48, margin: 0, fontWeight: 700, lineHeight: 1.1 }}>
+          {title}
+        </h2>
+        <div style={{ fontSize: 14, color: "var(--ink-soft)", marginTop: 10 }}>
+          {subtitle}
+        </div>
+      </div>
+      <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", gap: 6 }}>
+        <Sticker color={c.bg} rot={4}>DAY {String(day).padStart(2, "0")} OF 03</Sticker>
+        <div className="hand" style={{ color: "var(--ink-soft)", fontSize: 18 }}>{date.split(" ")[1]}</div>
+      </div>
+    </div>
+  );
+}
+
+function StopRow({ stop, idx, total, dayColor }) {
+  const colorMap = {
+    ocean: "var(--brand)",
+    sand: "var(--accent)",
+    warm: "var(--brand-deep)",
+  };
+  const dotColor = colorMap[dayColor] || "var(--brand)";
+
+  // A/B choice case
+  if (stop.choices) {
+    return (
+      <div style={{ display: "grid", gridTemplateColumns: "180px 1fr", gap: 30, marginBottom: 36 }}>
+        <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", paddingTop: 8 }}>
+          <div className="serif" style={{ fontSize: 22, fontWeight: 600, color: "var(--brand-deep)" }}>{stop.time}</div>
+          <Tag tone="accent" style={{ marginTop: 8 }}>{stop.tag}</Tag>
+        </div>
+        <div>
+          <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 18 }}>
+            <h3 className="serif" style={{ fontSize: 24, margin: 0 }}>{stop.place}</h3>
+            <HandArrow length={50} color="var(--ink-soft)" />
+            <span className="hand" style={{ color: "var(--ink-soft)", fontSize: 18 }}>選一個</span>
+          </div>
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20 }}>
+            {stop.choices.map((c, i) => (
+              <ChoiceCard key={i} choice={c} accent={dotColor} />
+            ))}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div style={{ display: "grid", gridTemplateColumns: "180px 60px 1fr", gap: 20, position: "relative" }}>
+      {/* Time */}
+      <div style={{ textAlign: "right", paddingTop: 6 }}>
+        <div className="serif" style={{ fontSize: 20, fontWeight: 600, color: "var(--brand-deep)",
+          fontVariantNumeric: "tabular-nums" }}>
+          {stop.time}
+        </div>
+        <Tag tone="cream" style={{ marginTop: 6 }}>{stop.tag}</Tag>
+      </div>
+
+      {/* Timeline rail */}
+      <div style={{ position: "relative", display: "flex", justifyContent: "center" }}>
+        {idx !== total - 1 && (
+          <div style={{ position: "absolute", top: 18, bottom: -32, width: 2,
+            background: `repeating-linear-gradient(to bottom, ${dotColor}40 0 4px, transparent 4px 8px)` }} />
+        )}
+        <div style={{
+          width: 18, height: 18, borderRadius: "50%", marginTop: 8,
+          background: stop.highlight ? dotColor : "var(--paper)",
+          border: `3px solid ${dotColor}`,
+          boxShadow: stop.highlight ? `0 0 0 6px ${dotColor}30` : "none",
+          position: "relative", zIndex: 2,
+        }} />
+      </div>
+
+      {/* Content */}
+      <div style={{ paddingBottom: 32 }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
+          <h3 style={{ fontSize: 24, margin: 0, fontWeight: 600 }} className="serif">{stop.place}</h3>
+          {stop.highlight && <Sticker color={dotColor} rot={-2}>★ 重點</Sticker>}
+          {stop.sticker && <Sticker color="var(--accent)" rot={2}>{stop.sticker}</Sticker>}
+        </div>
+        <p style={{ fontSize: 16, lineHeight: 1.8, color: "var(--ink-soft)", marginTop: 10, maxWidth: 640 }}>
+          {stop.desc}
+        </p>
+        {stop.unsplash && (
+          <div style={{ marginTop: 14, display: "flex", gap: 14 }}>
+            <div style={{
+              width: 200, height: 130, borderRadius: 10, overflow: "hidden",
+              backgroundImage: `url(${window.IMAGES[stop.unsplash]})`,
+              backgroundSize: "cover", backgroundPosition: "center",
+              boxShadow: "0 4px 14px rgba(17,36,58,.12)",
+              border: "4px solid var(--paper)",
+              transform: "rotate(-1deg)",
+            }} />
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function ChoiceCard({ choice, accent }) {
+  return (
+    <div style={{
+      position: "relative", background: "var(--paper)", borderRadius: 14, overflow: "hidden",
+      border: "1px solid rgba(17,36,58,.08)",
+      boxShadow: "0 8px 24px rgba(17,36,58,.08)",
+    }}>
+      <div style={{
+        position: "absolute", top: 14, left: 14, zIndex: 2,
+        width: 44, height: 44, borderRadius: "50%",
+        background: accent, color: "#fff",
+        display: "flex", alignItems: "center", justifyContent: "center",
+        fontFamily: "Noto Serif TC, serif", fontSize: 24, fontWeight: 700,
+        boxShadow: "0 4px 12px rgba(0,0,0,.2)",
+      }}>{choice.label}</div>
+      <div style={{
+        height: 180,
+        backgroundImage: `linear-gradient(rgba(0,0,0,.08), rgba(0,0,0,.4)), url(${window.IMAGES[choice.unsplash]})`,
+        backgroundSize: "cover", backgroundPosition: "center",
+      }} />
+      <div style={{ padding: "16px 20px 20px" }}>
+        <h4 className="serif" style={{ margin: 0, fontSize: 22, fontWeight: 700 }}>{choice.title}</h4>
+        <div style={{ fontSize: 12, color: "var(--ink-soft)", marginTop: 4, letterSpacing: ".05em" }}>{choice.sub}</div>
+        <p style={{ fontSize: 13, lineHeight: 1.75, color: "var(--ink-soft)", marginTop: 12, margin: 0, marginTop: 12 }}>
+          {choice.desc}
+        </p>
+      </div>
+    </div>
+  );
+}
+
+function DaySection({ day }) {
+  return (
+    <section id={`day-${day.day}`} data-screen-label={`Day ${day.day}`} style={{
+      maxWidth: 1180, margin: "0 auto", padding: "60px 56px",
+    }}>
+      <DayHeader day={day.day} title={day.title} subtitle={day.subtitle} date={day.date} color={day.color} />
+      <div>
+        {day.stops.map((stop, i) => (
+          <StopRow key={i} stop={stop} idx={i} total={day.stops.length} dayColor={day.color} />
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function Itinerary() {
+  return (
+    <div id="行程" style={{ background: "var(--cream)", paddingTop: 40 }}>
+      <SectionLabel kicker="ITINERARY" title="三天的節奏" subtitle="點點滴滴，按時序鋪開。" />
+      {window.ITINERARY.map(d => <DaySection key={d.day} day={d} />)}
+    </div>
+  );
+}
+
+function SectionLabel({ kicker, title, subtitle, align = "center" }) {
+  const [ref, cls] = useReveal();
+  return (
+    <div ref={ref} className={cls} style={{ textAlign: align, maxWidth: 720, margin: "60px auto 30px", padding: "0 56px" }}>
+      <div style={{ display: "inline-flex", alignItems: "center", gap: 10, marginBottom: 12 }}>
+        <span className="kicker-line" />
+        <div style={{ fontSize: 11, letterSpacing: ".3em", color: "var(--brand)", fontWeight: 600 }}>{kicker}</div>
+        <span className="kicker-line kicker-line-right" />
+      </div>
+      <h2 className="serif" style={{ fontSize: 44, margin: 0, fontWeight: 700, lineHeight: 1.2 }}>
+        {title}
+      </h2>
+      {subtitle && <p style={{ fontSize: 15, color: "var(--ink-soft)", marginTop: 12 }}>{subtitle}</p>}
+    </div>
+  );
+}
+
+Object.assign(window, { Itinerary, DaySection, DayHeader, StopRow, ChoiceCard, SectionLabel });
+
+</script>
+  <script type="text/babel">
+// Google Maps embed + clickable side list
+
+// Clean search queries for each stop so the Google Maps embed lands on the
+// right place even though the on-page label may have decorations.
+const GMAP_QUERIES = {
+  "將軍豐海鮮漁府": "將軍豐海鮮 台南",
+  "青鯤鯓喊魚體驗": "青鯤鯓 青山漁港 台南",
+  "綠色隧道．亞馬遜漂流": "四草綠色隧道 台南",
+  "安平福爾摩沙遊艇酒店．Check-in": "安平福爾摩沙遊艇酒店",
+  "億載金城": "億載金城",
+  "台江水上高腳屋": "台江國家公園遊客中心",
+  "府城食府": "府城食府 台南",
+  "安平樹屋": "安平樹屋",
+  "文青小旅行．林百貨 ＋ 藍晒圖": "林百貨 台南",
+  "東香台菜海味料理": "東香台菜 台南",
+  "享用飯店設施": "安平福爾摩沙遊艇酒店",
+  "時空貓道": "原台南地方法院 司法博物館",
+  "竹香園甕缸雞・安平店": "竹香園甕缸雞 安平",
+  "典藏奇美．玩美世紀": "奇美博物館",
+  "前往台南高鐵站": "台南高鐵站",
+};
+
+function pinQuery(place) {
+  return GMAP_QUERIES[place] || place;
+}
+
+function TainanMap() {
+  const [activeDay, setActiveDay] = React.useState("all");
+  const [selected, setSelected] = React.useState(null);
+
+  // Build pin list (places with real coords or A/B choices)
+  const allPins = [];
+  window.ITINERARY.forEach(day => {
+    day.stops.forEach(stop => {
+      if (stop.coord && stop.place !== "享用飯店設施") {
+        allPins.push({
+          place: stop.place,
+          time: stop.time,
+          tag: stop.tag,
+          day: day.day,
+          query: pinQuery(stop.place),
+        });
+      }
+      if (stop.choices) {
+        stop.choices.forEach(c => allPins.push({
+          place: c.title,
+          time: stop.time,
+          tag: `選 ${c.label}`,
+          day: day.day,
+          query: pinQuery(c.title),
+          isChoice: true,
+          label: c.label,
+        }));
+      }
+    });
+  });
+
+  const dayColors = { 1: "var(--brand)", 2: "var(--accent)", 3: "var(--brand-deep)" };
+  const visible = activeDay === "all" ? allPins : allPins.filter(p => p.day === activeDay);
+
+  // Default map shows Anping district; switching pins re-centers via Google Maps embed URL
+  const currentPin = selected || { query: "台南安平港", place: "台南．安平" };
+  const mapSrc = `https://maps.google.com/maps?q=${encodeURIComponent(currentPin.query)}&z=14&hl=zh-TW&output=embed`;
+
+  return (
+    <section id="地圖" data-screen-label="Map" style={{ padding: "80px 56px", background: "var(--paper)" }}>
+      <SectionLabel kicker="MAP" title="散落府城各角的座標" subtitle="點選下方日次篩選，或點任一景點，地圖會自動定位。" />
+
+      <div style={{ maxWidth: 1400, margin: "0 auto" }}>
+
+        <div style={{ display: "flex", justifyContent: "center", gap: 8, marginBottom: 30, flexWrap: "wrap" }}>
+          {[
+            { k: "all", label: "全部景點", color: "var(--ink)" },
+            { k: 1, label: "Day 1 海線初登場", color: "var(--brand)" },
+            { k: 2, label: "Day 2 古蹟文青", color: "var(--accent)" },
+            { k: 3, label: "Day 3 美學壓軸", color: "var(--brand-deep)" },
+          ].map(t => {
+            const active = activeDay === t.k;
+            return (
+              <button key={t.k} onClick={() => { setActiveDay(t.k); setSelected(null); }} style={{
+                padding: "10px 18px", borderRadius: 999, border: "1px solid",
+                borderColor: active ? t.color : "rgba(17,36,58,.15)",
+                background: active ? t.color : "transparent",
+                color: active ? "#fff" : "var(--ink)",
+                cursor: "pointer", fontSize: 13, fontFamily: "inherit", fontWeight: 500,
+                transition: "all .2s",
+              }}>{t.label}</button>
+            );
+          })}
+        </div>
+
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 340px", gap: 24 }}>
+
+          {/* GOOGLE MAPS IFRAME */}
+          <div style={{
+            position: "relative", borderRadius: 18, overflow: "hidden",
+            border: "1px solid rgba(17,36,58,.08)",
+            boxShadow: "0 8px 24px rgba(17,36,58,.06)",
+            aspectRatio: "5 / 4",
+            background: "var(--cream-deep)",
+          }}>
+            <iframe
+              key={mapSrc}
+              src={mapSrc}
+              width="100%" height="100%"
+              style={{ display: "block", border: 0 }}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              title="Google Maps"
+            />
+
+            {/* Selected pin overlay */}
+            {selected && (
+              <div style={{
+                position: "absolute", top: 16, left: 16,
+                background: "var(--paper)", padding: "10px 14px",
+                borderRadius: 12, boxShadow: "0 4px 14px rgba(17,36,58,.18)",
+                display: "flex", alignItems: "center", gap: 10,
+                maxWidth: "70%",
+              }}>
+                <div style={{
+                  width: 28, height: 28, borderRadius: "50%",
+                  background: dayColors[selected.day], color: "#fff",
+                  display: "flex", alignItems: "center", justifyContent: "center",
+                  fontWeight: 700, fontSize: 11, fontFamily: "Inter", flexShrink: 0,
+                }}>D{selected.day}</div>
+                <div style={{ minWidth: 0 }}>
+                  <div style={{ fontSize: 14, fontWeight: 600,
+                    overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{selected.place}</div>
+                  <div style={{ fontSize: 11, color: "var(--ink-soft)", marginTop: 2, fontFamily: "Inter" }}>{selected.time}</div>
+                </div>
+                <a
+                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(selected.query)}`}
+                  target="_blank" rel="noreferrer"
+                  style={{
+                    marginLeft: 8, padding: "6px 10px", borderRadius: 999,
+                    background: "var(--brand)", color: "#fff",
+                    fontSize: 11, textDecoration: "none", fontWeight: 600,
+                    whiteSpace: "nowrap", flexShrink: 0,
+                  }}>於 Google 開啟 ↗</a>
+              </div>
+            )}
+          </div>
+
+          {/* PIN LIST */}
+          <div style={{ display: "flex", flexDirection: "column", gap: 8,
+            maxHeight: 580, overflowY: "auto",
+            paddingRight: 4,
+          }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline",
+              padding: "0 4px 8px" }}>
+              <div style={{ fontSize: 11, color: "var(--ink-soft)", letterSpacing: ".25em" }}>
+                {visible.length} STOPS
+              </div>
+              {selected && (
+                <button onClick={() => setSelected(null)} style={{
+                  background: "transparent", border: "none", color: "var(--brand)",
+                  fontSize: 11, cursor: "pointer", fontFamily: "inherit",
+                  letterSpacing: ".1em",
+                }}>重置 ↺</button>
+              )}
+            </div>
+
+            {visible.map((pin, i) => {
+              const active = selected && selected.place === pin.place;
+              return (
+                <button key={i + pin.place}
+                  onClick={() => setSelected(pin)}
+                  style={{
+                    padding: "12px 14px", background: active ? dayColors[pin.day] : "var(--paper)",
+                    color: active ? "#fff" : "var(--ink)",
+                    borderRadius: 10, border: "1px solid",
+                    borderColor: active ? dayColors[pin.day] : "rgba(17,36,58,.08)",
+                    cursor: "pointer", transition: "all .15s",
+                    display: "flex", gap: 12, alignItems: "center",
+                    fontFamily: "inherit", textAlign: "left",
+                  }}
+                  onMouseEnter={e => { if (!active) e.currentTarget.style.borderColor = dayColors[pin.day]; }}
+                  onMouseLeave={e => { if (!active) e.currentTarget.style.borderColor = "rgba(17,36,58,.08)"; }}>
+                  <div style={{
+                    width: 28, height: 28, borderRadius: "50%",
+                    background: active ? "rgba(255,255,255,.25)" : dayColors[pin.day],
+                    color: "#fff",
+                    display: "flex", alignItems: "center", justifyContent: "center",
+                    fontWeight: 700, fontSize: 12, flexShrink: 0,
+                    fontFamily: "Inter",
+                  }}>D{pin.day}</div>
+                  <div style={{ minWidth: 0, flex: 1 }}>
+                    <div style={{ fontSize: 13, fontWeight: 600,
+                      overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{pin.place}</div>
+                    <div style={{ fontSize: 10, opacity: active ? 0.85 : 0.6,
+                      marginTop: 2, fontFamily: "Inter" }}>{pin.time}</div>
+                  </div>
+                  {pin.isChoice && (
+                    <span style={{
+                      fontSize: 10, padding: "2px 8px", borderRadius: 999,
+                      background: active ? "rgba(255,255,255,.25)" : "var(--cream-deep)",
+                      color: active ? "#fff" : "var(--ink)",
+                      whiteSpace: "nowrap", fontWeight: 600,
+                    }}>選 {pin.label}</span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+Object.assign(window, { TainanMap });
+
+</script>
+  <script type="text/babel">
+// Hotel showcase, FAQ, Packing, Registration form, Footer
+
+function HotelShowcase() {
+  const h = window.HOTEL;
+  const [lRef, lCls] = useReveal(0.2);
+  return (
+    <section id="酒店" data-screen-label="Hotel" style={{
+      padding: "100px 56px", background: "var(--ink)", color: "var(--cream)", position: "relative",
+      overflow: "hidden"
+    }}>
+      <div style={{ position: "absolute", inset: 0,
+        background: `radial-gradient(ellipse at 20% 30%, rgba(0,167,219,.2), transparent 50%)` }} />
+
+      <div style={{ maxWidth: 1280, margin: "0 auto", position: "relative",
+        display: "grid", gridTemplateColumns: "1fr 1fr", gap: 60, alignItems: "center" }}>
+
+        <div ref={lRef} className={lCls}>
+          <div style={{ fontSize: 11, letterSpacing: ".3em", color: "var(--brand-soft)", fontWeight: 600, marginBottom: 16 }}>
+            ── 兩晚停泊 ──
+          </div>
+          <h2 className="serif" style={{ margin: 0, fontWeight: 700, lineHeight: 1.1, fontSize: "59px" }}>
+            {h.name}
+          </h2>
+          <div className="hand" style={{ fontSize: 26, marginTop: 16, color: "var(--brand-soft)" }}>
+            {h.tagline}
+          </div>
+          <p style={{ marginTop: 24, fontSize: 15, lineHeight: 1.85, color: "rgba(250,246,236,.7)", maxWidth: 480 }}>
+            泊在港邊。從房間望出去是星羅棋布的桅杆，夜晚的安平港被燈光串成一條溫柔的水線。
+            <br /><br />
+            兩晚住宿，把白天的奔走都留給走廊那頭的無邊際泳池與水療池。
+          </p>
+
+          <div style={{ marginTop: 36, display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14 }}>
+            {h.bullets.map((b, i) =>
+            <div key={i} style={{
+              padding: "12px 14px", borderRadius: 8,
+              background: "rgba(255,255,255,.06)",
+              border: "1px solid rgba(255,255,255,.1)",
+              fontSize: 15, color: "var(--cream)",
+              display: "flex", gap: 10, alignItems: "center"
+            }}>
+                <span style={{ color: "var(--brand)" }}>✦</span> {b}
+              </div>
+            )}
+          </div>
+
+          <div style={{ marginTop: 32 }}>
+            <a href="https://www.formosayacht.com.tw/" target="_blank" rel="noopener noreferrer"
+              className="hotel-cta"
+              style={{
+                display: "inline-flex", alignItems: "center", gap: 12,
+                padding: "14px 26px", borderRadius: 999,
+                background: "var(--brand)", color: "#fff",
+                fontSize: 14, fontWeight: 600, letterSpacing: ".08em",
+                textDecoration: "none",
+                boxShadow: "0 10px 26px rgba(0,167,219,.35)",
+                border: "1px solid rgba(255,255,255,.15)",
+                transition: "transform .25s cubic-bezier(.34,1.56,.64,1), box-shadow .25s ease, background .2s ease"
+              }}>
+              <span>前往酒店官網</span>
+              <span style={{
+                display: "inline-flex", alignItems: "center", justifyContent: "center",
+                width: 24, height: 24, borderRadius: "50%",
+                background: "rgba(255,255,255,.18)", fontSize: 13
+              }}>↗</span>
+            </a>
+          </div>
+        </div>
+
+        {/* Right: stacked images */}
+        <div style={{ position: "relative", height: 540 }}>
+          <div className="polaroid-float" style={{ position: "absolute", top: 20, left: 0 }}>
+            <Polaroid src={window.IMAGES.yacht} caption="碼頭夜景" rot={-4} w={300} />
+          </div>
+          <div className="polaroid-float-2" style={{ position: "absolute", bottom: 0, right: 0 }}>
+            <Polaroid src={window.IMAGES.pool} caption="無邊際泳池" rot={5} w={280} />
+          </div>
+          <div style={{ position: "absolute", top: 100, right: 80, zIndex: 5 }}>
+            <Sticker color="var(--accent)" rot={-8} style={{ fontSize: 14, padding: "8px 14px" }}>
+              ⚓ 全台唯一遊艇酒店
+            </Sticker>
+          </div>
+        </div>
+      </div>
+    </section>);
+
+}
+
+function Packing() {
+  return (
+    <section style={{ padding: "80px 56px", background: "var(--cream)" }}>
+      <SectionLabel kicker="PACKING" title="出門前的口袋清單" subtitle="行李越輕越好，但有些東西非帶不可。" />
+      <div style={{ maxWidth: 1080, margin: "0 auto",
+        display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 20 }}>
+        {window.PACKING.map((p, i) =>
+        <div key={i} style={{
+          background: "var(--paper)", borderRadius: 14, padding: "22px 24px",
+          border: "1px solid rgba(17,36,58,.08)",
+          boxShadow: "0 4px 14px rgba(17,36,58,.05)",
+          position: "relative"
+        }}>
+            <Tape position="top-left" color={["var(--tape)", "var(--brand-soft)", "var(--pink)", "var(--accent)"][i]} />
+            <h3 className="serif" style={{ margin: 0, fontSize: 22, fontWeight: 700, marginBottom: 12 }}>
+              {p.cat}
+            </h3>
+            <ul style={{ margin: 0, padding: 0, listStyle: "none" }}>
+              {p.items.map((it, j) =>
+            <li key={j} style={{
+              display: "flex", gap: 10, fontSize: 13, padding: "6px 0",
+              borderBottom: j < p.items.length - 1 ? "1px dashed rgba(17,36,58,.1)" : "none",
+              color: "var(--ink)"
+            }}>
+                  <span style={{
+                width: 16, height: 16, border: "1.5px solid var(--brand)",
+                borderRadius: 4, flexShrink: 0, marginTop: 2
+              }} />
+                  <span>{it}</span>
+                </li>
+            )}
+            </ul>
+          </div>
+        )}
+      </div>
+    </section>);
+
+}
+
+function FAQSection() {
+  const [open, setOpen] = React.useState(0);
+  return (
+    <section id="FAQ" data-screen-label="FAQ" style={{ padding: "100px 56px", background: "var(--paper)" }}>
+      <SectionLabel kicker="FAQ" title="常見問題" subtitle="出發前，先把問號收進口袋。" />
+      <div style={{ maxWidth: 760, margin: "0 auto" }}>
+        {window.FAQ.map((f, i) => {
+          const isOpen = open === i;
+          return (
+            <div key={i} className="faq-row" style={{
+              borderTop: "1px solid rgba(17,36,58,.12)",
+              borderBottom: i === window.FAQ.length - 1 ? "1px solid rgba(17,36,58,.12)" : "none",
+              padding: "20px 24px",
+              margin: "0 -24px",
+              borderRadius: 8
+            }}>
+              <button onClick={() => setOpen(isOpen ? -1 : i)} style={{
+                width: "100%", display: "flex", justifyContent: "space-between",
+                alignItems: "center", gap: 20, padding: 0,
+                background: "transparent", border: "none", cursor: "pointer",
+                fontFamily: "inherit", textAlign: "left"
+              }}>
+                <div style={{ display: "flex", gap: 16, alignItems: "center" }}>
+                  <span className="serif" style={{
+                    fontSize: 22, fontWeight: 700, color: "var(--brand)",
+                    fontVariantNumeric: "tabular-nums"
+                  }}>Q.{String(i + 1).padStart(2, "0")}</span>
+                  <span style={{ fontSize: 17, fontWeight: 500 }}>{f.q}</span>
+                </div>
+                <span style={{
+                  width: 28, height: 28, borderRadius: "50%",
+                  background: isOpen ? "var(--brand)" : "transparent",
+                  border: "1.5px solid",
+                  borderColor: isOpen ? "var(--brand)" : "var(--ink)",
+                  color: isOpen ? "#fff" : "var(--ink)",
+                  display: "flex", alignItems: "center", justifyContent: "center",
+                  fontSize: 16, flexShrink: 0, transition: "all .2s"
+                }}>{isOpen ? "−" : "+"}</span>
+              </button>
+              {isOpen &&
+              <div style={{
+                marginTop: 14, marginLeft: 70,
+                fontSize: 14, lineHeight: 1.9, color: "var(--ink-soft)"
+              }}>{f.a}</div>
+              }
+            </div>);
+
+        })}
+      </div>
+    </section>);
+
+}
+
+function RegisterForm() {
+  const [submitted, setSubmitted] = React.useState(false);
+  const [data, setData] = React.useState({
+    name: "", emp: "", phone: "", diet: "葷食",
+    emergency: "", emergencyPhone: "",
+    d2: "A", d3: "B",
+    bus: "GOTOP 總公司",
+    plusOne: "0",
+    notes: ""
+  });
+  const set = (k) => (e) => setData({ ...data, [k]: e.target.value });
+
+  if (submitted) {
+    return (
+      <section id="報名" data-screen-label="Register" style={{ padding: "120px 56px", background: "var(--brand)", color: "#fff" }}>
+        <div style={{ maxWidth: 600, margin: "0 auto", textAlign: "center" }}>
+          <Sticker color="var(--accent)" rot={-4} style={{ fontSize: 14 }}>✓ 報名完成</Sticker>
+          <h2 className="serif" style={{ fontSize: 60, fontWeight: 700, marginTop: 24, lineHeight: 1.15 }}>
+            收到了，<br />台南見！
+          </h2>
+          <p style={{ marginTop: 24, fontSize: 16, lineHeight: 1.8, opacity: .9 }}>
+            HR 會於三個工作天內以信件確認您的報名資訊。<br />
+            如需修改，請逕洽 hr@gotop.com.tw。
+          </p>
+          <button onClick={() => setSubmitted(false)} style={{
+            marginTop: 32, padding: "12px 24px", background: "transparent",
+            border: "1.5px solid #fff", color: "#fff", borderRadius: 999,
+            cursor: "pointer", fontFamily: "inherit", fontSize: 13, letterSpacing: ".1em"
+          }}>← 返回編輯</button>
+        </div>
+      </section>);
+
+  }
+
+  return (
+    <section id="報名" data-screen-label="Register" style={{
+      padding: "100px 56px",
+      background: "linear-gradient(180deg, var(--cream) 0%, var(--brand-soft) 100%)"
+    }}>
+      <SectionLabel kicker="REGISTER" title="正式報名" subtitle="填完表單，就把椅子搬到春風的遊覽車上了。" />
+
+      <form onSubmit={(e) => {e.preventDefault();setSubmitted(true);}}
+      style={{ maxWidth: 760, margin: "0 auto",
+        background: "var(--paper)", borderRadius: 18, padding: "44px 52px",
+        border: "1px solid rgba(17,36,58,.08)",
+        boxShadow: "0 16px 40px rgba(17,36,58,.08)"
+      }}>
+
+        <FormSection title="01. 基本資料">
+          <Field label="姓名"><Input value={data.name} onChange={set("name")} required placeholder="王小明" /></Field>
+          <Field label="員工編號"><Input value={data.emp} onChange={set("emp")} required placeholder="GT-0000" /></Field>
+          <Field label="聯絡手機" full><Input value={data.phone} onChange={set("phone")} required placeholder="0912-345-678" /></Field>
+        </FormSection>
+
+        <FormSection title="02. 餐食與同行">
+          <Field label="餐食選擇">
+            <Segmented value={data.diet} onChange={(v) => setData({ ...data, diet: v })}
+            options={["葷食", "素食", "海鮮過敏", "其他"]} />
+          </Field>
+          <Field label="眷屬人數">
+            <Segmented value={data.plusOne} onChange={(v) => setData({ ...data, plusOne: v })}
+            options={["0", "1", "2", "3+"]} />
+          </Field>
+        </FormSection>
+
+        <FormSection title="03. 緊急聯絡人">
+          <Field label="姓名"><Input value={data.emergency} onChange={set("emergency")} required placeholder="王大明（父親）" /></Field>
+          <Field label="電話"><Input value={data.emergencyPhone} onChange={set("emergencyPhone")} required placeholder="0922-345-678" /></Field>
+        </FormSection>
+
+        <FormSection title="04. 集合地點">
+          <Field label="搭車地" full>
+            <Segmented value={data.bus} onChange={(v) => setData({ ...data, bus: v })}
+            options={["GOTOP 總公司", "台中高鐵站", "嘉義高鐵站"]} />
+          </Field>
+        </FormSection>
+
+        <FormSection title="05. 二擇一行程預選">
+          <Field label="Day 2 上午">
+            <Segmented value={data.d2} onChange={(v) => setData({ ...data, d2: v })}
+            options={["A 億載金城", "B 水上高腳屋"]} />
+          </Field>
+          <Field label="Day 3 上午">
+            <Segmented value={data.d3} onChange={(v) => setData({ ...data, d3: v })}
+            options={["A 飯店設施", "B 時空貓道"]} />
+          </Field>
+        </FormSection>
+
+        <FormSection title="06. 其他備註">
+          <Field label="想對 HR 說的話" full>
+            <textarea value={data.notes} onChange={set("notes")}
+            placeholder="例如：希望與部門同事同車；過敏原；其他需求…"
+            style={{
+              width: "100%", padding: "12px 14px", border: "1px solid rgba(17,36,58,.15)",
+              borderRadius: 8, fontFamily: "inherit", fontSize: 14, minHeight: 100,
+              resize: "vertical", color: "var(--ink)",
+              background: "var(--cream)"
+            }} />
+          </Field>
+        </FormSection>
+
+        <div style={{ marginTop: 32, display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+          <div style={{ fontSize: 12, color: "var(--ink-soft)" }}>
+            送出即表示您同意旅行社使用上述資料安排行程。
+          </div>
+          <button type="submit" style={{
+            padding: "14px 32px", borderRadius: 999,
+            background: "var(--ink)", color: "var(--cream)",
+            border: "none", cursor: "pointer", fontFamily: "inherit",
+            fontSize: 14, fontWeight: 600, letterSpacing: ".1em",
+            boxShadow: "0 8px 18px rgba(17,36,58,.2)"
+          }}>送出報名 →</button>
+        </div>
+      </form>
+    </section>);
+
+}
+
+function FormSection({ title, children }) {
+  return (
+    <div style={{ paddingBottom: 28, marginBottom: 28, borderBottom: "1px dashed rgba(17,36,58,.12)" }}>
+      <div style={{
+        fontSize: 11, color: "var(--brand-deep)", letterSpacing: ".2em",
+        fontWeight: 700, marginBottom: 18
+      }}>{title}</div>
+      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>{children}</div>
+    </div>);
+
+}
+
+function Field({ label, children, full }) {
+  return (
+    <label style={{ display: "block", gridColumn: full ? "1 / -1" : "auto" }}>
+      <div style={{ fontSize: 12, color: "var(--ink-soft)", marginBottom: 6, fontWeight: 500 }}>{label}</div>
+      {children}
+    </label>);
+
+}
+
+function Input(props) {
+  return <input {...props} style={{
+    width: "100%", padding: "11px 14px",
+    border: "1px solid rgba(17,36,58,.15)", borderRadius: 8,
+    fontFamily: "inherit", fontSize: 14, color: "var(--ink)",
+    background: "var(--cream)", outline: "none"
+  }} />;
+}
+
+function Segmented({ value, options, onChange }) {
+  return (
+    <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+      {options.map((o) => {
+        const active = value === o;
+        return (
+          <button key={o} type="button" onClick={() => onChange(o)} style={{
+            padding: "8px 14px", borderRadius: 999, border: "1px solid",
+            borderColor: active ? "var(--brand)" : "rgba(17,36,58,.15)",
+            background: active ? "var(--brand)" : "var(--cream)",
+            color: active ? "#fff" : "var(--ink)",
+            cursor: "pointer", fontFamily: "inherit", fontSize: 12, fontWeight: 500,
+            transition: "all .15s"
+          }}>{o}</button>);
+
+      })}
+    </div>);
+
+}
+
+function Footer() {
+  return (
+    <footer style={{ background: "var(--ink)", color: "var(--cream)", padding: "60px 56px 40px" }}>
+      <div style={{ maxWidth: 1280, margin: "0 auto",
+        display: "grid", gridTemplateColumns: "1.5fr 1fr 1fr 1fr", gap: 40 }}>
+        <div>
+          <GotopLogo size={60} mono />
+          <p style={{ marginTop: 24, fontSize: 13, lineHeight: 1.8, color: "rgba(250,246,236,.5)", maxWidth: 320 }}>
+            碁峯資訊股份有限公司．Information for Life.<br />
+            <span style={{ color: "var(--brand-soft)" }}>2026 員工旅遊 ・ 台南</span>
+          </p>
+        </div>
+        <FooterCol title="行程主辦">
+          <div>春風旅行社</div>
+          <div style={{ opacity: .6, marginTop: 4 }}>台北市民權東路二段 46 號 11 樓之 4</div>
+          <div style={{ opacity: .6, marginTop: 4 }}>(02) 2525-3366</div>
+        </FooterCol>
+        <FooterCol title="GOTOP 聯絡">
+          <div>HR ／ 人力資源處</div>
+          <div style={{ opacity: .6, marginTop: 4 }}>hr@gotop.com.tw</div>
+          <div style={{ opacity: .6, marginTop: 4 }}>分機 #2026</div>
+        </FooterCol>
+        <FooterCol title="快速連結">
+          {["行程", "地圖", "酒店", "FAQ"].map((n) =>
+          <div key={n} style={{ marginBottom: 6 }}>
+              <a href={`#${n}`}
+            onClick={(e) => {e.preventDefault();window.scrollToAnchor && window.scrollToAnchor(n);}}
+            style={{ color: "var(--cream)", textDecoration: "none", opacity: .7 }}>↗ {n}</a>
+            </div>
+          )}
+        </FooterCol>
+      </div>
+      <div style={{
+        maxWidth: 1280, margin: "60px auto 0", paddingTop: 24,
+        borderTop: "1px solid rgba(255,255,255,.08)",
+        display: "flex", justifyContent: "space-between",
+        fontSize: 11, color: "rgba(250,246,236,.4)", letterSpacing: ".05em"
+      }}>
+        <div>© 2026 GOTOP 碁峯資訊股份有限公司．All rights reserved.</div>
+        <div className="hand" style={{ fontSize: 16, color: "var(--brand-soft)" }}>～自在山水間．得意春風遊～</div>
+      </div>
+    </footer>);
+
+}
+
+function FooterCol({ title, children }) {
+  return (
+    <div>
+      <div style={{ fontSize: 11, letterSpacing: ".25em", color: "var(--brand-soft)", fontWeight: 600, marginBottom: 14 }}>
+        {title}
+      </div>
+      <div style={{ fontSize: 13, lineHeight: 1.7 }}>{children}</div>
+    </div>);
+
+}
+
+Object.assign(window, { HotelShowcase, Packing, FAQSection, RegisterForm, Footer });
+</script>
+  <script type="text/babel">
+// Root app + Tweaks panel
+
+const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+  "preset": "scrapbook",
+  "accent": "#F4A24C",
+  "brand": "#00A7DB",
+  "headline": "serif",
+  "showWeather": true
+}/*EDITMODE-END*/;
+
+// Three style presets:
+//  scrapbook — full playful collage (default)
+//  editorial — clean, polaroid still present but no tape/rotation, more whitespace
+//  minimal   — bare-bones, brand color only, no decoration
+
+function applyPreset(preset) {
+  const root = document.documentElement;
+  if (preset === "scrapbook") {
+    root.style.setProperty("--cream", "#FAF6EC");
+    root.style.setProperty("--paper", "#FFFDF8");
+    root.style.removeProperty("--no-decoration");
+    root.dataset.preset = "scrapbook";
+  } else if (preset === "editorial") {
+    root.style.setProperty("--cream", "#F5F1E8");
+    root.style.setProperty("--paper", "#FFFFFF");
+    root.dataset.preset = "editorial";
+  } else if (preset === "minimal") {
+    root.style.setProperty("--cream", "#F7F7F4");
+    root.style.setProperty("--paper", "#FFFFFF");
+    root.dataset.preset = "minimal";
+  }
+}
+
+function applyColors(brand, accent) {
+  const root = document.documentElement;
+  root.style.setProperty("--brand", brand);
+  root.style.setProperty("--accent", accent);
+  // Derive brand-soft and brand-deep from brand
+  const c = hexToOklch(brand);
+  if (c) {
+    root.style.setProperty("--brand-soft", `oklch(${Math.min(0.92, c.l + 0.25)} ${c.c * 0.4} ${c.h})`);
+    root.style.setProperty("--brand-deep", `oklch(${Math.max(0.35, c.l - 0.25)} ${c.c * 0.9} ${c.h})`);
+  }
+}
+
+function hexToOklch(hex) {
+  const m = /^#?([a-f0-9]{6})$/i.exec(hex);
+  if (!m) return null;
+  const r = parseInt(m[1].slice(0, 2), 16) / 255;
+  const g = parseInt(m[1].slice(2, 4), 16) / 255;
+  const b = parseInt(m[1].slice(4, 6), 16) / 255;
+  // Quick rough conversion to lightness only — chroma/hue approximate via HSL
+  const max = Math.max(r, g, b), min = Math.min(r, g, b);
+  const l = (max + min) / 2;
+  let h = 0, s = 0;
+  if (max !== min) {
+    const d = max - min;
+    s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+    switch (max) {
+      case r: h = ((g - b) / d + (g < b ? 6 : 0)); break;
+      case g: h = ((b - r) / d + 2); break;
+      case b: h = ((r - g) / d + 4); break;
+    }
+    h *= 60;
+  }
+  return { l: l * 0.95 + 0.05, c: s * 0.15, h };
+}
+
+function PresetCss() {
+  // Inject preset-conditional CSS
+  return (
+    <style>{`
+      /* Editorial: gentle rotations, no tape, more whitespace */
+      [data-preset="editorial"] [style*="rotate"] { transform: rotate(0deg) !important; }
+      [data-preset="editorial"] .twk-hide-editorial { display: none !important; }
+
+      /* Minimal: remove all decoration */
+      [data-preset="minimal"] [style*="rotate"] { transform: rotate(0deg) !important; }
+      [data-preset="minimal"] .hand { font-family: "Noto Sans TC", sans-serif !important; font-style: italic; }
+    `}</style>
+  );
+}
+
+function App() {
+  const [t, setTweak] = useTweaks(TWEAK_DEFAULTS);
+
+  React.useEffect(() => { applyPreset(t.preset); }, [t.preset]);
+  React.useEffect(() => { applyColors(t.brand, t.accent); }, [t.brand, t.accent]);
+
+  return (
+    <div>
+      <PresetCss />
+      <StickyNav />
+      <Hero />
+      <Itinerary />
+      <TainanMap />
+      <HotelShowcase />
+      <Packing />
+      <FAQSection />
+      <Footer />
+
+      <TweaksPanel>
+        <TweakSection label="風格" />
+        <TweakRadio label="預設"
+          value={t.preset}
+          options={[
+            { value: "scrapbook", label: "拼貼" },
+            { value: "editorial", label: "簡約" },
+            { value: "minimal", label: "極簡" },
+          ]}
+          onChange={(v) => setTweak("preset", v)} />
+
+        <TweakSection label="色彩" />
+        <TweakColor label="主色 Brand"
+          value={t.brand}
+          options={["#00A7DB", "#0E5E8A", "#2A6FDB", "#1F8A5B", "#11243A"]}
+          onChange={(v) => setTweak("brand", v)} />
+        <TweakColor label="輔色 Accent"
+          value={t.accent}
+          options={["#F4A24C", "#E8C547", "#D96B5A", "#FF8FAB", "#1B3A4B"]}
+          onChange={(v) => setTweak("accent", v)} />
+      </TweaksPanel>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+
+</script>
+
+</body>
+
+</html>
